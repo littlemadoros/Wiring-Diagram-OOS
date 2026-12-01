@@ -1,0 +1,7 @@
+번호,출발 장비,출발 포트,도착 장비,도착 포트,신호,길이(m),비고
+K-1,슬롯 서버,HDMI OUT 1,DID 컨트롤러,HDMI IN 1,HDMI,3,랙 뒤
+K-2,DID 컨트롤러,HDMI OUT 1,DID #1,HDMI IN,HDMI,12,
+K-3,DID 컨트롤러,HDMI OUT 2,DID #2,HDMI IN,HDMI,12,
+K-4,DID 컨트롤러,HDMI OUT 3,DID #3,HDMI IN,HDMI,14,
+K-5,DID 컨트롤러,LAN,네트워크 스위치,LAN IN 7,LAN,2,
+K-6,슬롯 서버,HDMI OUT 1,DID #3,HDMI IN,HDMI,1,중복 입력

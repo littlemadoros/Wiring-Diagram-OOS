@@ -1,0 +1,1325 @@
+{
+  "version": 7,
+  "title": "카지노 테이블·KVM 예제",
+  "meta": {
+    "drawingNo": "EX-CAS-01",
+    "revision": "A",
+    "site": "예제",
+    "author": "",
+    "paper": "A3"
+  },
+  "pages": [
+    {
+      "id": "pg-table",
+      "name": "바카라 테이블"
+    },
+    {
+      "id": "pg-kvm",
+      "name": "운영실 KVM"
+    },
+    {
+      "id": "pg-slot",
+      "name": "슬롯 SAS"
+    }
+  ],
+  "racks": [],
+  "zones": [],
+  "notes": [],
+  "specs": [],
+  "nodes": [
+    {
+      "id": "shoe",
+      "type": "device",
+      "position": {
+        "x": 0,
+        "y": 80
+      },
+      "data": {
+        "category": "카지노",
+        "name": "엔젤아이 슈 (BAC-01)",
+        "model": "Angel Eye 전자 카드 슈",
+        "ports": [
+          {
+            "id": "io-data",
+            "name": "데이터",
+            "dir": "io",
+            "signal": "USB",
+            "connector": "USB-B",
+            "format": "테이블 컨트롤러·게임 PC와 통신 (기종별 USB·RS-232·LAN 확인)"
+          },
+          {
+            "id": "in-dc",
+            "name": "DC IN",
+            "dir": "in",
+            "signal": "DC",
+            "connector": "전용 커넥터",
+            "elec": {
+              "kind": "DC",
+              "volts": null,
+              "amps": null
+            }
+          }
+        ],
+        "location": "바카라 1번 테이블",
+        "pageId": "pg-table"
+      }
+    },
+    {
+      "id": "tpc",
+      "type": "device",
+      "position": {
+        "x": 300,
+        "y": 40
+      },
+      "data": {
+        "category": "카지노",
+        "name": "테이블 게임 PC (BAC-01)",
+        "model": "바카라 결과 수집",
+        "powerW": 60,
+        "ports": [
+          {
+            "id": "io-usb-1",
+            "name": "USB 1",
+            "dir": "io",
+            "signal": "USB",
+            "connector": "USB-A"
+          },
+          {
+            "id": "io-usb-2",
+            "name": "USB 2",
+            "dir": "io",
+            "signal": "USB",
+            "connector": "USB-A"
+          },
+          {
+            "id": "io-com",
+            "name": "COM",
+            "dir": "io",
+            "signal": "RS232",
+            "connector": "D-sub 9"
+          },
+          {
+            "id": "out-hdmi-1",
+            "name": "HDMI OUT 1",
+            "dir": "out",
+            "signal": "HDMI",
+            "connector": "HDMI-A"
+          },
+          {
+            "id": "out-hdmi-2",
+            "name": "HDMI OUT 2",
+            "dir": "out",
+            "signal": "HDMI",
+            "connector": "HDMI-A"
+          },
+          {
+            "id": "io-lan",
+            "name": "LAN",
+            "dir": "io",
+            "signal": "LAN",
+            "connector": "RJ45"
+          },
+          {
+            "id": "in-ac",
+            "name": "AC IN",
+            "dir": "in",
+            "signal": "POWER",
+            "connector": "C14",
+            "elec": {
+              "kind": "AC",
+              "volts": 220,
+              "voltsMax": 240,
+              "amps": 0.5,
+              "hz": 60
+            }
+          }
+        ],
+        "location": "테이블 하부",
+        "pageId": "pg-table"
+      }
+    },
+    {
+      "id": "spl",
+      "type": "device",
+      "position": {
+        "x": 640,
+        "y": 0
+      },
+      "data": {
+        "category": "변환/분배",
+        "name": "HDMI 분배기 (BAC-01)",
+        "model": "SP-14 4K",
+        "powerW": 5,
+        "ports": [
+          {
+            "id": "in-hdmi",
+            "name": "HDMI IN",
+            "dir": "in",
+            "signal": "HDMI",
+            "connector": "HDMI-A"
+          },
+          {
+            "id": "out-hdmi-1",
+            "name": "HDMI OUT 1",
+            "dir": "out",
+            "signal": "HDMI",
+            "connector": "HDMI-A",
+            "format": "4K30 HDCP 1.4"
+          },
+          {
+            "id": "out-hdmi-2",
+            "name": "HDMI OUT 2",
+            "dir": "out",
+            "signal": "HDMI",
+            "connector": "HDMI-A",
+            "format": "4K30 HDCP 1.4"
+          },
+          {
+            "id": "out-hdmi-3",
+            "name": "HDMI OUT 3",
+            "dir": "out",
+            "signal": "HDMI",
+            "connector": "HDMI-A",
+            "format": "4K30 HDCP 1.4"
+          },
+          {
+            "id": "out-hdmi-4",
+            "name": "HDMI OUT 4",
+            "dir": "out",
+            "signal": "HDMI",
+            "connector": "HDMI-A",
+            "format": "4K30 HDCP 1.4"
+          },
+          {
+            "id": "in-dc",
+            "name": "DC 5V IN",
+            "dir": "in",
+            "signal": "DC",
+            "connector": "DC 잭 5.5/2.1",
+            "elec": {
+              "kind": "DC",
+              "volts": 5,
+              "amps": 1
+            }
+          }
+        ],
+        "location": "테이블 하부",
+        "pageId": "pg-table"
+      }
+    },
+    {
+      "id": "rm1",
+      "type": "device",
+      "position": {
+        "x": 960,
+        "y": -80
+      },
+      "data": {
+        "category": "카지노",
+        "name": "결과 표시기 A",
+        "model": "로드맵 디스플레이 32\"",
+        "powerW": 60,
+        "ports": [
+          {
+            "id": "in-hdmi",
+            "name": "HDMI IN",
+            "dir": "in",
+            "signal": "HDMI",
+            "connector": "HDMI-A"
+          },
+          {
+            "id": "io-lan",
+            "name": "LAN",
+            "dir": "io",
+            "signal": "LAN",
+            "connector": "RJ45"
+          },
+          {
+            "id": "in-ac",
+            "name": "AC IN",
+            "dir": "in",
+            "signal": "POWER",
+            "connector": "C14",
+            "elec": {
+              "kind": "AC",
+              "volts": 220,
+              "voltsMax": 240,
+              "amps": 0.4,
+              "hz": 60
+            }
+          }
+        ],
+        "location": "테이블 좌측 기둥",
+        "pageId": "pg-table"
+      }
+    },
+    {
+      "id": "rm2",
+      "type": "device",
+      "position": {
+        "x": 960,
+        "y": 40
+      },
+      "data": {
+        "category": "카지노",
+        "name": "결과 표시기 B",
+        "model": "로드맵 디스플레이 32\"",
+        "powerW": 60,
+        "ports": [
+          {
+            "id": "in-hdmi",
+            "name": "HDMI IN",
+            "dir": "in",
+            "signal": "HDMI",
+            "connector": "HDMI-A"
+          },
+          {
+            "id": "io-lan",
+            "name": "LAN",
+            "dir": "io",
+            "signal": "LAN",
+            "connector": "RJ45"
+          },
+          {
+            "id": "in-ac",
+            "name": "AC IN",
+            "dir": "in",
+            "signal": "POWER",
+            "connector": "C14",
+            "elec": {
+              "kind": "AC",
+              "volts": 220,
+              "voltsMax": 240,
+              "amps": 0.4,
+              "hz": 60
+            }
+          }
+        ],
+        "location": "테이블 우측 기둥",
+        "pageId": "pg-table"
+      }
+    },
+    {
+      "id": "dd",
+      "type": "device",
+      "position": {
+        "x": 960,
+        "y": 160
+      },
+      "data": {
+        "category": "카지노",
+        "name": "딜러 모니터",
+        "model": "10\" 터치",
+        "powerW": 10,
+        "ports": [
+          {
+            "id": "in-hdmi",
+            "name": "HDMI IN",
+            "dir": "in",
+            "signal": "HDMI",
+            "connector": "HDMI-A"
+          },
+          {
+            "id": "io-touch",
+            "name": "터치 USB",
+            "dir": "io",
+            "signal": "USB",
+            "connector": "USB-B"
+          },
+          {
+            "id": "in-dc",
+            "name": "DC 12V IN",
+            "dir": "in",
+            "signal": "DC",
+            "connector": "DC 잭 5.5/2.1",
+            "elec": {
+              "kind": "DC",
+              "volts": 12,
+              "amps": 1
+            }
+          }
+        ],
+        "location": "딜러석",
+        "pageId": "pg-table"
+      }
+    },
+    {
+      "id": "lim",
+      "type": "device",
+      "position": {
+        "x": 640,
+        "y": 300
+      },
+      "data": {
+        "category": "카지노",
+        "name": "리밋 표시기",
+        "model": "LCD 7\"",
+        "powerW": 6,
+        "ports": [
+          {
+            "id": "io-lan",
+            "name": "LAN",
+            "dir": "io",
+            "signal": "LAN",
+            "connector": "RJ45"
+          },
+          {
+            "id": "in-dc",
+            "name": "DC 12V IN",
+            "dir": "in",
+            "signal": "DC",
+            "connector": "DC 잭 5.5/2.1",
+            "elec": {
+              "kind": "DC",
+              "volts": 12,
+              "amps": 0.5
+            }
+          }
+        ],
+        "location": "테이블 상판",
+        "pageId": "pg-table"
+      }
+    },
+    {
+      "id": "sw1",
+      "type": "device",
+      "position": {
+        "x": 960,
+        "y": 300
+      },
+      "data": {
+        "category": "네트워크/전원",
+        "name": "테이블 구역 스위치",
+        "model": "SW-8P",
+        "ports": [
+          {
+            "id": "in-lan-1",
+            "name": "LAN IN 1",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-2",
+            "name": "LAN IN 2",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-3",
+            "name": "LAN IN 3",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-4",
+            "name": "LAN IN 4",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-5",
+            "name": "LAN IN 5",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-6",
+            "name": "LAN IN 6",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-7",
+            "name": "LAN IN 7",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-8",
+            "name": "LAN IN 8",
+            "dir": "in",
+            "signal": "LAN"
+          }
+        ],
+        "location": "구역 랙",
+        "pageId": "pg-table"
+      }
+    },
+    {
+      "id": "pc1",
+      "type": "device",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "category": "소스",
+        "name": "운영 PC 1",
+        "model": "WS-01",
+        "ports": [
+          {
+            "id": "out-hdmi-1",
+            "name": "HDMI OUT",
+            "dir": "out",
+            "signal": "HDMI"
+          },
+          {
+            "id": "out-dp-1",
+            "name": "DP OUT",
+            "dir": "out",
+            "signal": "DP"
+          },
+          {
+            "id": "out-lan-1",
+            "name": "LAN OUT",
+            "dir": "out",
+            "signal": "LAN"
+          },
+          {
+            "id": "io-usb-1",
+            "name": "USB IO 1",
+            "dir": "io",
+            "signal": "USB"
+          },
+          {
+            "id": "io-usb-2",
+            "name": "USB IO 2",
+            "dir": "io",
+            "signal": "USB"
+          }
+        ],
+        "location": "운영실",
+        "pageId": "pg-kvm"
+      }
+    },
+    {
+      "id": "pc2",
+      "type": "device",
+      "position": {
+        "x": 0,
+        "y": 260
+      },
+      "data": {
+        "category": "소스",
+        "name": "운영 PC 2",
+        "model": "WS-01",
+        "ports": [
+          {
+            "id": "out-hdmi-1",
+            "name": "HDMI OUT",
+            "dir": "out",
+            "signal": "HDMI"
+          },
+          {
+            "id": "out-dp-1",
+            "name": "DP OUT",
+            "dir": "out",
+            "signal": "DP"
+          },
+          {
+            "id": "out-lan-1",
+            "name": "LAN OUT",
+            "dir": "out",
+            "signal": "LAN"
+          },
+          {
+            "id": "io-usb-1",
+            "name": "USB IO 1",
+            "dir": "io",
+            "signal": "USB"
+          },
+          {
+            "id": "io-usb-2",
+            "name": "USB IO 2",
+            "dir": "io",
+            "signal": "USB"
+          }
+        ],
+        "location": "운영실",
+        "pageId": "pg-kvm"
+      }
+    },
+    {
+      "id": "kvm",
+      "type": "device",
+      "position": {
+        "x": 320,
+        "y": 60
+      },
+      "data": {
+        "category": "PC·주변기기",
+        "name": "KVM 스위치",
+        "model": "HDMI KVM 2:1",
+        "powerW": 3,
+        "ports": [
+          {
+            "id": "in-pc-hdmi-1",
+            "name": "PC HDMI 1",
+            "dir": "in",
+            "signal": "HDMI",
+            "connector": "HDMI-A"
+          },
+          {
+            "id": "in-pc-hdmi-2",
+            "name": "PC HDMI 2",
+            "dir": "in",
+            "signal": "HDMI",
+            "connector": "HDMI-A"
+          },
+          {
+            "id": "io-pc-usb-1",
+            "name": "PC USB 1",
+            "dir": "io",
+            "signal": "USB",
+            "connector": "USB-B",
+            "format": "USB 2.0 (PC 연결)"
+          },
+          {
+            "id": "io-pc-usb-2",
+            "name": "PC USB 2",
+            "dir": "io",
+            "signal": "USB",
+            "connector": "USB-B",
+            "format": "USB 2.0 (PC 연결)"
+          },
+          {
+            "id": "out-hdmi",
+            "name": "콘솔 HDMI OUT",
+            "dir": "out",
+            "signal": "HDMI",
+            "connector": "HDMI-A",
+            "format": "4K30 / 1080p60"
+          },
+          {
+            "id": "io-kb",
+            "name": "키보드",
+            "dir": "io",
+            "signal": "USB",
+            "connector": "USB-A"
+          },
+          {
+            "id": "io-mouse",
+            "name": "마우스",
+            "dir": "io",
+            "signal": "USB",
+            "connector": "USB-A"
+          },
+          {
+            "id": "in-dc",
+            "name": "DC 5V IN",
+            "dir": "in",
+            "signal": "DC",
+            "connector": "DC 잭 5.5/2.1",
+            "elec": {
+              "kind": "DC",
+              "volts": 5,
+              "amps": 0.6
+            }
+          }
+        ],
+        "location": "운영실 책상",
+        "pageId": "pg-kvm"
+      }
+    },
+    {
+      "id": "mon",
+      "type": "device",
+      "position": {
+        "x": 680,
+        "y": 40
+      },
+      "data": {
+        "category": "디스플레이",
+        "name": "메인 모니터",
+        "model": "27\"",
+        "ports": [
+          {
+            "id": "in-hdmi-1",
+            "name": "HDMI IN",
+            "dir": "in",
+            "signal": "HDMI"
+          },
+          {
+            "id": "in-dp-1",
+            "name": "DP IN",
+            "dir": "in",
+            "signal": "DP"
+          }
+        ],
+        "location": "운영실 책상",
+        "pageId": "pg-kvm"
+      }
+    },
+    {
+      "id": "kbm",
+      "type": "device",
+      "position": {
+        "x": 680,
+        "y": 200
+      },
+      "data": {
+        "category": "PC·주변기기",
+        "name": "키보드·마우스",
+        "model": "USB",
+        "ports": [
+          {
+            "id": "io-kb",
+            "name": "키보드 USB",
+            "dir": "io",
+            "signal": "USB",
+            "connector": "USB-A"
+          },
+          {
+            "id": "io-mouse",
+            "name": "마우스 USB",
+            "dir": "io",
+            "signal": "USB",
+            "connector": "USB-A"
+          }
+        ],
+        "location": "운영실 책상",
+        "pageId": "pg-kvm"
+      }
+    },
+    {
+      "id": "dl",
+      "type": "device",
+      "position": {
+        "x": 320,
+        "y": 380
+      },
+      "data": {
+        "category": "PC·주변기기",
+        "name": "USB→HDMI (DisplayLink)",
+        "model": "DisplayLink 1080p",
+        "powerW": 2.5,
+        "ports": [
+          {
+            "id": "in-usb",
+            "name": "USB 3.0 IN",
+            "dir": "in",
+            "signal": "USB",
+            "connector": "USB-A",
+            "format": "USB 3.0 5Gbps · DisplayLink 드라이버 필요 · 버스 전원"
+          },
+          {
+            "id": "out-hdmi",
+            "name": "HDMI OUT",
+            "dir": "out",
+            "signal": "HDMI",
+            "connector": "HDMI-A",
+            "format": "최대 1920×1080 60Hz"
+          }
+        ],
+        "location": "운영실 책상",
+        "pageId": "pg-kvm"
+      }
+    },
+    {
+      "id": "lcd1",
+      "type": "device",
+      "position": {
+        "x": 680,
+        "y": 380
+      },
+      "data": {
+        "category": "디스플레이",
+        "name": "보조 모니터 1",
+        "model": "55\" DID",
+        "ports": [
+          {
+            "id": "in-hdmi-1",
+            "name": "HDMI IN",
+            "dir": "in",
+            "signal": "HDMI"
+          }
+        ],
+        "location": "운영실 벽",
+        "pageId": "pg-kvm"
+      }
+    },
+    {
+      "id": "gdp",
+      "type": "device",
+      "position": {
+        "x": 320,
+        "y": 520
+      },
+      "data": {
+        "category": "젠더",
+        "name": "DP→HDMI 젠더",
+        "model": "패시브 (DP++ 필요)",
+        "passthrough": true,
+        "ports": [
+          {
+            "id": "in-1",
+            "name": "IN (DP)",
+            "dir": "in",
+            "signal": "DP",
+            "connector": "DP",
+            "format": "출력 쪽 그래픽 카드가 DP++ 지원해야 함"
+          },
+          {
+            "id": "out-1",
+            "name": "OUT (HDMI-A)",
+            "dir": "out",
+            "signal": "HDMI",
+            "connector": "HDMI-A",
+            "format": "출력 쪽 그래픽 카드가 DP++ 지원해야 함"
+          }
+        ],
+        "location": "운영 PC 1 뒤",
+        "pageId": "pg-kvm"
+      }
+    },
+    {
+      "id": "lcd2",
+      "type": "device",
+      "position": {
+        "x": 680,
+        "y": 520
+      },
+      "data": {
+        "category": "디스플레이",
+        "name": "보조 모니터 2",
+        "model": "55\" DID",
+        "ports": [
+          {
+            "id": "in-hdmi-1",
+            "name": "HDMI IN",
+            "dir": "in",
+            "signal": "HDMI"
+          }
+        ],
+        "location": "운영실 벽",
+        "pageId": "pg-kvm"
+      }
+    },
+    {
+      "id": "slot1",
+      "type": "device",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "category": "카지노",
+        "name": "슬롯머신 S-101",
+        "model": "비디오 슬롯",
+        "powerW": 350,
+        "ports": [
+          {
+            "id": "io-sas",
+            "name": "SAS",
+            "dir": "io",
+            "signal": "RS232",
+            "connector": "D-sub 9",
+            "format": "SAS 19200bps 8N1 + 웨이크업 비트"
+          },
+          {
+            "id": "io-lan",
+            "name": "네트워크 (SMIB)",
+            "dir": "io",
+            "signal": "LAN",
+            "connector": "RJ45"
+          },
+          {
+            "id": "out-door",
+            "name": "도어 접점",
+            "dir": "out",
+            "signal": "DIO",
+            "connector": "단자",
+            "format": "무전압 접점"
+          },
+          {
+            "id": "in-ac",
+            "name": "AC IN",
+            "dir": "in",
+            "signal": "POWER",
+            "connector": "C14",
+            "elec": {
+              "kind": "AC",
+              "volts": 220,
+              "voltsMax": 240,
+              "amps": 1.6,
+              "hz": 60
+            }
+          }
+        ],
+        "location": "슬롯 1구역",
+        "pageId": "pg-slot"
+      }
+    },
+    {
+      "id": "smib1",
+      "type": "device",
+      "position": {
+        "x": 340,
+        "y": 0
+      },
+      "data": {
+        "category": "카지노",
+        "name": "SMIB S-101",
+        "model": "SAS ↔ LAN",
+        "powerW": 5,
+        "ports": [
+          {
+            "id": "io-sas",
+            "name": "SAS",
+            "dir": "io",
+            "signal": "RS232",
+            "connector": "D-sub 9",
+            "format": "SAS 19200bps"
+          },
+          {
+            "id": "io-lan",
+            "name": "LAN",
+            "dir": "io",
+            "signal": "LAN",
+            "connector": "RJ45"
+          },
+          {
+            "id": "io-card",
+            "name": "플레이어 카드 리더",
+            "dir": "io",
+            "signal": "USB",
+            "connector": "USB-A"
+          },
+          {
+            "id": "in-dc",
+            "name": "DC 12V IN",
+            "dir": "in",
+            "signal": "DC",
+            "connector": "DC 잭 5.5/2.1",
+            "elec": {
+              "kind": "DC",
+              "volts": 12,
+              "amps": 0.4
+            }
+          }
+        ],
+        "location": "슬롯 S-101 내부",
+        "pageId": "pg-slot"
+      }
+    },
+    {
+      "id": "sw3",
+      "type": "device",
+      "position": {
+        "x": 680,
+        "y": 0
+      },
+      "data": {
+        "category": "네트워크/전원",
+        "name": "슬롯 구역 스위치",
+        "model": "SW-8P",
+        "ports": [
+          {
+            "id": "in-lan-1",
+            "name": "LAN IN 1",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-2",
+            "name": "LAN IN 2",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-3",
+            "name": "LAN IN 3",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-4",
+            "name": "LAN IN 4",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-5",
+            "name": "LAN IN 5",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-6",
+            "name": "LAN IN 6",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-7",
+            "name": "LAN IN 7",
+            "dir": "in",
+            "signal": "LAN"
+          },
+          {
+            "id": "in-lan-8",
+            "name": "LAN IN 8",
+            "dir": "in",
+            "signal": "LAN"
+          }
+        ],
+        "location": "구역 랙",
+        "pageId": "pg-slot"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "shoe",
+      "sourceHandle": "io-data",
+      "target": "tpc",
+      "targetHandle": "io-usb-1",
+      "data": {
+        "cableNo": "C-001",
+        "signal": "USB",
+        "cableType": "USB 2.0",
+        "connectorA": "USB-B",
+        "connectorB": "USB-A",
+        "lengthM": 1.5,
+        "note": ""
+      }
+    },
+    {
+      "id": "e2",
+      "source": "tpc",
+      "sourceHandle": "out-hdmi-1",
+      "target": "spl",
+      "targetHandle": "in-hdmi",
+      "data": {
+        "cableNo": "C-002",
+        "signal": "HDMI",
+        "cableType": "HDMI 2.0",
+        "connectorA": "HDMI-A",
+        "connectorB": "HDMI-A",
+        "lengthM": 1,
+        "note": ""
+      }
+    },
+    {
+      "id": "e3",
+      "source": "spl",
+      "sourceHandle": "out-hdmi-1",
+      "target": "rm1",
+      "targetHandle": "in-hdmi",
+      "data": {
+        "cableNo": "C-003",
+        "signal": "HDMI",
+        "cableType": "HDMI 2.0",
+        "connectorA": "HDMI-A",
+        "connectorB": "HDMI-A",
+        "lengthM": 5,
+        "note": ""
+      }
+    },
+    {
+      "id": "e4",
+      "source": "spl",
+      "sourceHandle": "out-hdmi-2",
+      "target": "rm2",
+      "targetHandle": "in-hdmi",
+      "data": {
+        "cableNo": "C-004",
+        "signal": "HDMI",
+        "cableType": "HDMI 2.0",
+        "connectorA": "HDMI-A",
+        "connectorB": "HDMI-A",
+        "lengthM": 5,
+        "note": ""
+      }
+    },
+    {
+      "id": "e5",
+      "source": "spl",
+      "sourceHandle": "out-hdmi-3",
+      "target": "dd",
+      "targetHandle": "in-hdmi",
+      "data": {
+        "cableNo": "C-005",
+        "signal": "HDMI",
+        "cableType": "HDMI 2.0",
+        "connectorA": "HDMI-A",
+        "connectorB": "HDMI-A",
+        "lengthM": 2,
+        "note": ""
+      }
+    },
+    {
+      "id": "e6",
+      "source": "dd",
+      "sourceHandle": "io-touch",
+      "target": "tpc",
+      "targetHandle": "io-usb-2",
+      "data": {
+        "cableNo": "C-006",
+        "signal": "USB",
+        "cableType": "USB 2.0",
+        "connectorA": "USB-B",
+        "connectorB": "USB-A",
+        "lengthM": 2,
+        "note": ""
+      }
+    },
+    {
+      "id": "e7",
+      "source": "tpc",
+      "sourceHandle": "io-lan",
+      "target": "sw1",
+      "targetHandle": "in-lan-1",
+      "data": {
+        "cableNo": "C-007",
+        "signal": "LAN",
+        "cableType": "CAT5e",
+        "connectorA": "RJ45",
+        "connectorB": "RJ45",
+        "lengthM": 15,
+        "note": ""
+      }
+    },
+    {
+      "id": "e8",
+      "source": "lim",
+      "sourceHandle": "io-lan",
+      "target": "sw1",
+      "targetHandle": "in-lan-2",
+      "data": {
+        "cableNo": "C-008",
+        "signal": "LAN",
+        "cableType": "CAT5e",
+        "connectorA": "RJ45",
+        "connectorB": "RJ45",
+        "lengthM": 15,
+        "note": ""
+      }
+    },
+    {
+      "id": "e9",
+      "source": "rm1",
+      "sourceHandle": "io-lan",
+      "target": "sw1",
+      "targetHandle": "in-lan-3",
+      "data": {
+        "cableNo": "C-009",
+        "signal": "LAN",
+        "cableType": "CAT5e",
+        "connectorA": "RJ45",
+        "connectorB": "RJ45",
+        "lengthM": 15,
+        "note": ""
+      }
+    },
+    {
+      "id": "e10",
+      "source": "pc1",
+      "sourceHandle": "out-hdmi-1",
+      "target": "kvm",
+      "targetHandle": "in-pc-hdmi-1",
+      "data": {
+        "cableNo": "C-010",
+        "signal": "HDMI",
+        "cableType": "HDMI 2.0",
+        "connectorA": "HDMI-A",
+        "connectorB": "HDMI-A",
+        "lengthM": 1.8,
+        "note": ""
+      }
+    },
+    {
+      "id": "e11",
+      "source": "pc1",
+      "sourceHandle": "io-usb-1",
+      "target": "kvm",
+      "targetHandle": "io-pc-usb-1",
+      "data": {
+        "cableNo": "C-011",
+        "signal": "USB",
+        "cableType": "USB 2.0",
+        "connectorA": "USB-A",
+        "connectorB": "USB-B",
+        "lengthM": 1.8,
+        "note": ""
+      }
+    },
+    {
+      "id": "e12",
+      "source": "pc2",
+      "sourceHandle": "out-hdmi-1",
+      "target": "kvm",
+      "targetHandle": "in-pc-hdmi-2",
+      "data": {
+        "cableNo": "C-012",
+        "signal": "HDMI",
+        "cableType": "HDMI 2.0",
+        "connectorA": "HDMI-A",
+        "connectorB": "HDMI-A",
+        "lengthM": 1.8,
+        "note": ""
+      }
+    },
+    {
+      "id": "e13",
+      "source": "pc2",
+      "sourceHandle": "io-usb-1",
+      "target": "kvm",
+      "targetHandle": "io-pc-usb-2",
+      "data": {
+        "cableNo": "C-013",
+        "signal": "USB",
+        "cableType": "USB 2.0",
+        "connectorA": "USB-A",
+        "connectorB": "USB-B",
+        "lengthM": 1.8,
+        "note": ""
+      }
+    },
+    {
+      "id": "e14",
+      "source": "kvm",
+      "sourceHandle": "out-hdmi",
+      "target": "mon",
+      "targetHandle": "in-hdmi-1",
+      "data": {
+        "cableNo": "C-014",
+        "signal": "HDMI",
+        "cableType": "HDMI 2.0",
+        "connectorA": "HDMI-A",
+        "connectorB": "HDMI-A",
+        "lengthM": 1.5,
+        "note": ""
+      }
+    },
+    {
+      "id": "e15",
+      "source": "kbm",
+      "sourceHandle": "io-kb",
+      "target": "kvm",
+      "targetHandle": "io-kb",
+      "data": {
+        "cableNo": "C-015",
+        "signal": "USB",
+        "cableType": "USB 2.0",
+        "connectorA": "USB-A",
+        "connectorB": "USB-A",
+        "lengthM": 1.5,
+        "note": ""
+      }
+    },
+    {
+      "id": "e16",
+      "source": "kbm",
+      "sourceHandle": "io-mouse",
+      "target": "kvm",
+      "targetHandle": "io-mouse",
+      "data": {
+        "cableNo": "C-016",
+        "signal": "USB",
+        "cableType": "USB 2.0",
+        "connectorA": "USB-A",
+        "connectorB": "USB-A",
+        "lengthM": 1.5,
+        "note": ""
+      }
+    },
+    {
+      "id": "e17",
+      "source": "pc1",
+      "sourceHandle": "io-usb-2",
+      "target": "dl",
+      "targetHandle": "in-usb",
+      "data": {
+        "cableNo": "C-017",
+        "signal": "USB",
+        "cableType": "USB 2.0",
+        "connectorA": "USB-A",
+        "connectorB": "USB-A",
+        "lengthM": 1,
+        "note": ""
+      }
+    },
+    {
+      "id": "e18",
+      "source": "dl",
+      "sourceHandle": "out-hdmi",
+      "target": "lcd1",
+      "targetHandle": "in-hdmi-1",
+      "data": {
+        "cableNo": "C-018",
+        "signal": "HDMI",
+        "cableType": "HDMI 2.0",
+        "connectorA": "HDMI-A",
+        "connectorB": "HDMI-A",
+        "lengthM": 3,
+        "note": ""
+      }
+    },
+    {
+      "id": "e19",
+      "source": "pc1",
+      "sourceHandle": "out-dp-1",
+      "target": "gdp",
+      "targetHandle": "in-1",
+      "data": {
+        "cableNo": "C-019",
+        "signal": "DP",
+        "cableType": "DP 1.4",
+        "connectorA": "DP",
+        "connectorB": "DP",
+        "lengthM": null,
+        "note": ""
+      }
+    },
+    {
+      "id": "e20",
+      "source": "gdp",
+      "sourceHandle": "out-1",
+      "target": "lcd2",
+      "targetHandle": "in-hdmi-1",
+      "data": {
+        "cableNo": "C-020",
+        "signal": "HDMI",
+        "cableType": "HDMI 2.0",
+        "connectorA": "HDMI-A",
+        "connectorB": "HDMI-A",
+        "lengthM": 3,
+        "note": ""
+      }
+    },
+    {
+      "id": "e21",
+      "source": "slot1",
+      "sourceHandle": "io-sas",
+      "target": "smib1",
+      "targetHandle": "io-sas",
+      "data": {
+        "cableNo": "C-021",
+        "signal": "RS232",
+        "cableType": "RS-232 직결",
+        "connectorA": "D-sub 9",
+        "connectorB": "D-sub 9",
+        "lengthM": 0.5,
+        "note": ""
+      }
+    },
+    {
+      "id": "e22",
+      "source": "smib1",
+      "sourceHandle": "io-lan",
+      "target": "sw3",
+      "targetHandle": "in-lan-1",
+      "data": {
+        "cableNo": "C-022",
+        "signal": "LAN",
+        "cableType": "CAT5e",
+        "connectorA": "RJ45",
+        "connectorB": "RJ45",
+        "lengthM": 20,
+        "note": ""
+      }
+    }
+  ]
+}

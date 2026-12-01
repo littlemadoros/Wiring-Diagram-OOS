@@ -1,0 +1,9 @@
+{
+  // 프로젝트를 열면 VS Code가 설치를 권장합니다
+  "recommendations": [
+    "oxc.oxc-vscode",
+    "ms-vscode.vscode-typescript-next",
+    "usernamehw.errorlens",
+    "anthropic.claude-code"
+  ]
+}
