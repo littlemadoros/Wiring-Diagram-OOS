@@ -53,7 +53,9 @@ app.on('browser-window-created', (_e, win) => {
     const shot = async (name) => fs.writeFileSync(`${OUT}/${name}.png`, (await win.webContents.capturePage()).toPNG());
 
     try {
-      await sleep(2500);
+      // 처음 실행은 느릴 수 있음 (CI 새 머신): 케이블이 그려질 때까지 최대 30초 기다림
+      for (let i = 0; i < 60; i++) { await sleep(500); const k = await count(); if (i >= 4 && k.edges > 0) break; }
+      await sleep(500);
       let c = await count();
       check('시작: 샘플 도면 표시', c.nodes > 0 && c.edges > 0, JSON.stringify(c));
       check('시작: 저장 안 된 표시 없음', !c.title.startsWith('●'), c.title);

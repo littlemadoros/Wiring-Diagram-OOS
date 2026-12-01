@@ -16,8 +16,8 @@ jobs:
       - run: npm ci
       - run: npx tsc -b
       - run: npm test
-      - name: Install xvfb
-        run: sudo apt-get update && sudo apt-get install -y xvfb
+      - name: Install xvfb and Korean fonts
+        run: sudo apt-get update && sudo apt-get install -y xvfb fonts-noto-cjk
       - name: E2E
         run: bash tests/e2e/run.sh
       - uses: actions/upload-artifact@v4
