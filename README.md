@@ -6,7 +6,7 @@
 
 제작: **TheFineSoft** · 기획: **Littlemadoros** · 문의: [littlemadoros@makerjeju.com](mailto:littlemadoros@makerjeju.com)
 
-[English](#english) · [라이선스](#라이선스)
+**[사용 설명서](docs/manual/README.md)** · [English](#english) · [라이선스](#라이선스)
 
 ## 주요 기능
 
@@ -23,6 +23,10 @@
 - Windows · Linux
 
 > 3D 설치도는 상용 **Pro판** 기능입니다. 이 공개판은 Pro판에서 만든 도면의 3D 데이터를 해석하지 않고 그대로 보존합니다 (열고 저장해도 사라지지 않음).
+
+## 사용 설명서
+
+화면 그림과 함께 모든 기능을 설명합니다: **[docs/manual](docs/manual/README.md)**
 
 ## 설치·실행
 
@@ -87,6 +91,8 @@ Copyright © 2026 TheFineSoft
 Made by **TheFineSoft** · Planning: **Littlemadoros** · Contact: [littlemadoros@makerjeju.com](mailto:littlemadoros@makerjeju.com)
 
 **Features**: diagram editor with signal-type checks and automatic cable numbers; multi-page drawings; rack elevations; device library with versioned specs, CSV and bundle files; connector pinouts, terminal blocks and wire numbers; checks (power totals, open ports, duplicate numbers, signal tracing); a SQLite drawing vault with versions, revisions and projects (cable numbers unique across a project); image/PDF backgrounds with scale calibration and cable-length estimates; export to PDF, PNG, SVG, DXF and CSV; Korean and English UI; Windows and Linux.
+
+**User manual** (Korean): [docs/manual](docs/manual/README.md)
 
 The 3D installation view is part of the commercial **Pro** edition. This open edition keeps 3D data from Pro files intact when it opens and saves them.
 
