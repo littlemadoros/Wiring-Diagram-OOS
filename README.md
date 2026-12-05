@@ -6,7 +6,7 @@
 
 제작: **TheFineSoft** · 기획: **Littlemadoros** · 문의: [littlemadoros@makerjeju.com](mailto:littlemadoros@makerjeju.com)
 
-**[사용 설명서](docs/manual/README.md)** · [English](#english) · [라이선스](#라이선스)
+**[사용 설명서](docs/manual/README.md)** · [변경 이력](CHANGELOG.md) · [English](#english) · [라이선스](#라이선스)
 
 ## 주요 기능
 

@@ -14,6 +14,8 @@ const OUT = `${S}/e2e-out`;
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 app.setPath('userData', `${OUT}/userdata`);
+// 네트워크 기록: 프로그램이 바깥(인터넷)에 접속하지 않는지 끝에서 확인
+app.commandLine.appendSwitch('log-net-log', `${OUT}/net.json`);
 
 const log = [];
 const results = [];
@@ -59,6 +61,10 @@ app.on('browser-window-created', (_e, win) => {
       let c = await count();
       check('시작: 샘플 도면 표시', c.nodes > 0 && c.edges > 0, JSON.stringify(c));
       check('시작: 저장 안 된 표시 없음', !c.title.startsWith('●'), c.title);
+      // v1.30.1: 시작 화면은 도면 전체가 보이게 (첫 장비 하나에 맞춰 2배로 확대되던 문제)
+      const z0 = await js(`(()=>{const m=getComputedStyle(document.querySelector('.react-flow__viewport')).transform.match(/matrix\\(([^,]+)/);return m?+m[1]:1})()`);
+      const allIn = await js(`(()=>{const p=document.querySelector('.react-flow__pane').getBoundingClientRect();return [...document.querySelectorAll('.react-flow__node-device')].every(n=>{const b=n.getBoundingClientRect();return b.left>=p.left-1&&b.right<=p.right+1&&b.top>=p.top-60&&b.bottom<=p.bottom+1})})()`);
+      check('시작: 도면 전체가 화면에 맞춰짐', z0 < 1.5 && allIn, `확대 ${z0}`);
 
       // ── 새 도면 (변경 없으면 확인 없이) ──
       await menu('new', 800);
@@ -214,6 +220,12 @@ app.on('browser-window-created', (_e, win) => {
       check('E2E 스크립트 오류 없음', false, String(err && err.stack || err));
     }
     check('콘솔 오류 없음', errs.length === 0, errs.slice(0, 5).join(' | '));
+    // v1.30.1: 바깥 접속 없음 (맞춤법 사전을 Google 서버에서 받으려던 것 등). localhost·file 은 괜찮음
+    try {
+      const net = fs.readFileSync(`${OUT}/net.json`, 'utf8');
+      const hosts = [...new Set([...net.matchAll(/(?:https?|wss?):\/\/([a-z0-9.-]+)/gi)].map((m) => m[1].toLowerCase()))].filter((h) => !/^(localhost|127\.0\.0\.1)$/.test(h));
+      check('바깥(인터넷) 접속 없음', hosts.length === 0, hosts.join(', '));
+    } catch (e) { check('바깥(인터넷) 접속 없음', false, '네트워크 기록 없음: ' + e.message); }
     fs.writeFileSync(`${OUT}/result.txt`, log.join('\n'));
     finished = true;
     app.exit(0);

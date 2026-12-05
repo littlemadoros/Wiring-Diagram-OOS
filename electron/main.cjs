@@ -110,6 +110,17 @@ async function writeAtomic(target, data, encoding) {
   }
 }
 
+// ── 바깥(인터넷) 접속 없음: 맞춤법 사전을 Google 서버에서 받지 않게 ──
+// 창마다 spellcheck: false 로는 막히지 않고, 세션의 사전 언어 목록을 비워야 받지 않음
+app.on('session-created', (s) => {
+  try {
+    s.setSpellCheckerLanguages([]);
+    s.setSpellCheckerEnabled(false);
+  } catch {
+    /* macOS 등 사전을 받지 않는 OS */
+  }
+});
+
 // ── 단일 인스턴스: 이미 실행 중이면 기존 창에서 파일 열기 ──
 if (!app.requestSingleInstanceLock()) {
   app.quit();
@@ -260,6 +271,8 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
+      // 맞춤법 검사 끔: 켜 두면 처음 실행 때 사전을 인터넷(Google)에서 받으려 함 (폐쇄망용 프로그램)
+      spellcheck: false,
     },
   });
 

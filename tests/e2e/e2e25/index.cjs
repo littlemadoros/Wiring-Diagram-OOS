@@ -12,7 +12,7 @@ const path = require('path');
 const S = process.env.E2E_OUT || require('os').tmpdir() + '/wd-e2e', OUT = `${S}/e2e25-out`, UD = `${OUT}/ud`;
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(UD, { recursive: true });
 app.setPath('userData', UD);
-const dtir = { id: 'tt-demo', name: '예시 테이블', kind: 'custom', w: 1800, d: 900, h: 750, seats: 6, felt: '#1f6b4a', pole: false, outline: { points: [[0, 0], [1800, 0], [1800, 900], [0, 900]] } };
+const demoTable = { id: 'tt-demo', name: '예시 테이블', kind: 'custom', w: 1800, d: 900, h: 750, seats: 6, felt: '#1f6b4a', pole: false, outline: { points: [[0, 0], [1800, 0], [1800, 900], [0, 900]] } };
 const tpl = (name, model, ports) => ({ key: `user-${name}`, category: '내 장비', icon: '★', user: true, defaults: { name, model, category: '카지노', ports: Array.from({ length: ports }, (_, i) => ({ id: `p${i}`, name: `P${i}`, dir: 'io', signal: 'LAN' })) } });
 const spec = (id, ver) => ({ id, ver, title: '엔젤아이 슈', name: '엔젤아이 슈', data: { model: 'BAC-01', ports: [] }, updatedAt: '2026-11-27' });
 const write = (f, kind, key, list) => fs.writeFileSync(`${UD}/${f}`, JSON.stringify({ kind, version: 1, [key]: list }));
@@ -21,7 +21,7 @@ const read = (f, key) => { try { return JSON.parse(fs.readFileSync(`${UD}/${f}`,
 write('templates.json', 'wiring-diagram-templates', 'templates', [tpl('엔젤아이 슈', 'BAC-01', 2), tpl('리더', 'R1', 1)]);
 write('specs.json', 'wiring-diagram-specs', 'specs', [spec('s-shoe', 1), spec('s-shoe', 2)]);
 write('connectors.json', 'wiring-diagram-connectors', 'connectors', [{ id: 'c1', name: 'Molex 12P', pins: [{ pin: '1', name: '+24V' }] }]);
-write('settings.json', 'wiring-diagram-settings', 'settings', { tableTypes: [dtir] });
+write('settings.json', 'wiring-diagram-settings', 'settings', { tableTypes: [demoTable] });
 
 dialog.showMessageBox = async () => ({ response: 1 });
 const saveQueue = [], openQueue = [];

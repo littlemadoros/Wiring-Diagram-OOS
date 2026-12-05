@@ -45,12 +45,13 @@ export function ScaleTool({ bg, onApply, onCancel }: Props) {
       if (!inside(e) || e.button !== 0) return;
       e.preventDefault();
       e.stopPropagation();
-      const p = screenToFlowPosition({ x: e.clientX, y: e.clientY });
+      // 격자에 맞추지 않음: 축척은 찍은 자리 그대로 재야 정확함
+      const p = screenToFlowPosition({ x: e.clientX, y: e.clientY }, { snapToGrid: false });
       setPts((ps) => (ps.length >= 2 ? [p] : [...ps, straight(ps[0], p, e.shiftKey)]));
     };
     const move = (e: PointerEvent) => {
       if (!inside(e)) return setHover(null);
-      setHover(screenToFlowPosition({ x: e.clientX, y: e.clientY }));
+      setHover(screenToFlowPosition({ x: e.clientX, y: e.clientY }, { snapToGrid: false }));
     };
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {

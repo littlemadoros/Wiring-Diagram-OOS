@@ -1,7 +1,7 @@
 {
   "name": "wiring-diagram",
   "private": true,
-  "version": "1.30.0",
+  "version": "1.30.1",
   "license": "MPL-2.0",
   "type": "module",
   "scripts": {
@@ -30,6 +30,7 @@
     "elkjs": "^0.12.1",
     "html-to-image": "^1.11.13",
     "oxlint": "^1.89.0",
+    "pdfjs-dist": "^4.10.38",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "~7.0.2",
@@ -61,7 +62,8 @@
       "src/i18n/*.json",
       "LICENSE",
       "THIRD_PARTY_NOTICES.md",
-      "TRADEMARKS.md"
+      "TRADEMARKS.md",
+      "CHANGELOG.md"
     ],
     "asar": true,
     "fileAssociations": [
@@ -123,9 +125,6 @@
     "copyright": "Copyright © 2026 TheFineSoft. 기획: Littlemadoros"
   },
   "homepage": "http://localhost",
-  "dependencies": {
-    "pdfjs-dist": "^4.10.38"
-  },
   "repository": {
     "type": "git",
     "url": "https://github.com/littlemadoros/Wiring-Diagram-OOS.git"

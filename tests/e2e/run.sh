@@ -28,11 +28,12 @@ report() { # 이름 [표시]
 npx vite build >/dev/null 2>&1 || { echo "빌드 실패"; exit 1; }
 rm -rf "$E2E_OUT"/*-out "$E2E_OUT"/e2e3.log
 run $E/e2e; run $E/e2e3; run $E/e2e4
+run $E/e2e5 $E/fixtures/game-cabinet.wdg; run $E/e2e6 $E/fixtures/game-cabinet.wdg
 run $E/e2e7 $E/e2e7/term.wdg; run $E/e2e8 $E/e2e8/term.wdg; run $E/e2e9 $E/e2e9/term.wdg
 run $E/e2e10; run $E/e2e11; run $E/e2e12 $E/e2e12/term.wdg
 run $E/e2e13 $E/e2e13/casino-kvm.wdg; run $E/e2e14 $E/e2e14/casino-kvm.wdg; run $E/e2e15
 run $E/e2e19 $E/e2e19/pro-made.wdg; run $E/e2e24; run $E/e2e25; run $E/e2e26; run $E/e2e27; run $E/e2e28; run $E/e2e29; run $E/e2e30; run $E/e2e31
-for d in e2e e2e3 e2e4 e2e7 e2e8 e2e9 e2e10 e2e11 e2e12 e2e13 e2e14 e2e15; do report $d $d; done
+for d in e2e e2e3 e2e4 e2e5 e2e6 e2e7 e2e8 e2e9 e2e10 e2e11 e2e12 e2e13 e2e14 e2e15; do report $d $d; done
 report e2e19 "e2e19(Pro판 3D 데이터 보존)"
 report e2e24 "e2e24(리비전 기록)"
 report e2e25 "e2e25(라이브러리 묶음)"

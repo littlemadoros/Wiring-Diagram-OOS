@@ -23,13 +23,13 @@ const tpl = (name: string, model: string, ports = 1, key = `user-${name}`): Devi
 });
 const spec = (id: string, ver: number, title = id): DeviceSpec => ({ id, ver, title, name: title, data: { model: title, ports: [] }, updatedAt: '2026-11-27' });
 const conn = (name: string, pins = 2, id = `c-${name}`): ConnectorDef => ({ id, name, pins: Array.from({ length: pins }, (_, i) => ({ pin: String(i + 1), name: `S${i}` })) });
-const dtir: TableType = { id: 'tt-demo', name: '예시 테이블', kind: 'custom', w: 1800, d: 900, h: 750, seats: 6, felt: '#1f6b4a', pole: false, outline: { points: [[0, 0], [1800, 0], [1800, 450], [900, 900], [0, 450]] } as never };
+const demoTable: TableType = { id: 'tt-demo', name: '예시 테이블', kind: 'custom', w: 1800, d: 900, h: 750, seats: 6, felt: '#1f6b4a', pole: false, outline: { points: [[0, 0], [1800, 0], [1800, 450], [900, 900], [0, 450]] } as never };
 
 const mine: LibraryContent = {
   templates: [tpl('엔젤아이 슈', 'BAC-01'), tpl('리더', 'R1')],
   specs: [spec('s-shoe', 1, '슈'), spec('s-shoe', 2, '슈')],
   connectors: [conn('Molex 12P')],
-  tableTypes: [dtir],
+  tableTypes: [demoTable],
 };
 
 describe('라이브러리 묶음 (.wdlib)', () => {
@@ -39,7 +39,7 @@ describe('라이브러리 묶음 (.wdlib)', () => {
     expect(contentCounts(b)).toEqual({ templates: 2, specs: 0, connectors: 1, tableTypes: 0 });
     expect(b.info).toMatchObject({ app: '장비 배선도 1.24.0', note: '본사 표준 v3', createdAt: '2026-11-27T00:00:00.000Z' });
     const all = parseBundle(bundleToFile(mine, ['templates', 'specs', 'connectors', 'tableTypes'], { app: 'x' }));
-    expect(all.tableTypes[0].outline!.points.length).toBe(dtir.outline!.points.length);
+    expect(all.tableTypes[0].outline!.points.length).toBe(demoTable.outline!.points.length);
     expect(all.specs.map((s) => s.ver)).toEqual([1, 2]);
   });
 
@@ -55,13 +55,13 @@ describe('라이브러리 묶음 (.wdlib)', () => {
       templates: [tpl('엔젤아이 슈', 'BAC-01', 1, 'other-key'), tpl('리더', 'R1', 3), tpl('새 장비', 'N1')],
       specs: [spec('s-shoe', 2, '슈'), spec('s-shoe', 3, '슈'), spec('s-new', 1, '새 규격')],
       connectors: [conn('Molex 12P', 4, 'other'), conn('Deutsch 6P')],
-      tableTypes: [{ ...dtir, seats: 5 }],
+      tableTypes: [{ ...demoTable, seats: 5 }],
     };
     const pv = previewBundle(mine, incoming);
     expect(pv.templates).toEqual({ added: ['새 장비 · N1'], changed: ['리더 · R1'], same: 1 }); // key만 다른 것은 같음
     expect(pv.specs).toEqual({ added: ['새 규격 v1'], changed: ['슈 v2 → v3'], same: 0 });
     expect(pv.connectors).toEqual({ added: ['Deutsch 6P'], changed: ['Molex 12P'], same: 0 });
-    expect(pv.tableTypes).toEqual({ added: [], changed: [dtir.name], same: 0 });
+    expect(pv.tableTypes).toEqual({ added: [], changed: [demoTable.name], same: 0 });
   });
 
   it('가져오기: 지금 것 유지 / 덮어쓰기, 고르지 않은 종류는 그대로, 같은 테이블 종류는 사본 안 생김', () => {
@@ -69,14 +69,14 @@ describe('라이브러리 묶음 (.wdlib)', () => {
       templates: [tpl('리더', 'R1', 3), tpl('새 장비', 'N1')],
       specs: [spec('s-shoe', 3, '슈')],
       connectors: [conn('Molex 12P', 4)],
-      tableTypes: [dtir, { ...dtir, id: 'tt-other', name: '다른 테이블' }],
+      tableTypes: [demoTable, { ...demoTable, id: 'tt-other', name: '다른 테이블' }],
     };
     const keep = applyBundle(mine, incoming, ['templates', 'connectors', 'tableTypes'], false);
     expect(keep.next.templates.find((t) => t.defaults.name === '리더')!.defaults.ports).toHaveLength(1);
     expect(keep.next.templates).toHaveLength(3);
     expect(keep.next.connectors[0].pins).toHaveLength(2);
     expect(keep.next.specs).toBe(mine.specs); // 고르지 않음
-    expect(keep.next.tableTypes.map((t) => t.name)).toEqual([dtir.name, '다른 테이블']);
+    expect(keep.next.tableTypes.map((t) => t.name)).toEqual([demoTable.name, '다른 테이블']);
     expect(keep.counts.templates).toEqual({ added: 1, replaced: 0 });
 
     const over = applyBundle(mine, incoming, ['templates', 'specs', 'connectors'], true);

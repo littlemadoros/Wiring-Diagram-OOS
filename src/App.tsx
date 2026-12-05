@@ -14,6 +14,7 @@ import { Background,
   ReactFlowProvider,
   addEdge,
   useEdgesState,
+  useNodesInitialized,
   useNodesState,
   useReactFlow,
   useUpdateNodeInternals,
@@ -147,6 +148,14 @@ function Editor() { const initial = useMemo(loadInitial, []);
   const [savedJson, setSavedJson] = useState(() => (initial.dirty ? '' : serializeLeanDoc(initial.doc)));
   const { screenToFlowPosition, fitView, deleteElements, getInternalNode, getNodes, getViewport, setViewport } = useReactFlow<DeviceNodeT, CableEdge>();
   const updateNodeInternals = useUpdateNodeInternals();
+  // 시작할 때 화면 맞추기: 장비 크기를 모두 잰 뒤 한 번 (ReactFlow 의 fitView 속성은 첫 장비만 보고 2배로 맞추는 일이 있음)
+  const nodesReady = useNodesInitialized();
+  const startFitDone = useRef(initial.doc.nodes.length === 0); // 빈 도면으로 시작하면 나중에 장비를 넣을 때 화면이 튀지 않게
+  useEffect(() => {
+    if (!nodesReady || startFitDone.current) return;
+    startFitDone.current = true;
+    requestAnimationFrame(() => fitView({ padding: 0.08 }));
+  }, [nodesReady, fitView]);
 
   const surfaceColor = useMemo(() => getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() || '#ffffff', []);
   // 변경 감지·실행 취소용 (사진은 짧은 키). 파일 저장은 fullJson()

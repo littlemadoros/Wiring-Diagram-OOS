@@ -1,0 +1,706 @@
+{
+ "version": 8,
+ "title": "게임기 전원·하네스 예제",
+ "meta": {
+  "drawingNo": "EX-PWR-01",
+  "revision": "A",
+  "site": "예제",
+  "author": "",
+  "paper": "A3"
+ },
+ "pages": [
+  {
+   "id": "p1",
+   "name": "캐비닛 내부"
+  }
+ ],
+ "racks": [],
+ "zones": [],
+ "notes": [],
+ "nodes": [
+  {
+   "id": "site",
+   "type": "device",
+   "position": {
+    "x": 0,
+    "y": 80
+   },
+   "data": {
+    "name": "매장 AC 전원",
+    "model": "벽 콘센트",
+    "category": "전기",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "out",
+      "name": "콘센트",
+      "dir": "out",
+      "signal": "POWER",
+      "elec": {
+       "kind": "AC",
+       "volts": 220,
+       "hz": 60,
+       "amps": 16
+      },
+      "connector": "콘센트"
+     }
+    ]
+   }
+  },
+  {
+   "id": "acm",
+   "type": "device",
+   "position": {
+    "x": 260,
+    "y": 60
+   },
+   "data": {
+    "name": "AC 모듈",
+    "model": "AC 입력 모듈",
+    "category": "전기",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "AC IN",
+      "dir": "in",
+      "signal": "POWER",
+      "elec": {
+       "kind": "AC",
+       "volts": 100,
+       "hz": 60,
+       "voltsMax": 240
+      },
+      "connector": "IEC C14",
+      "protect": {
+       "kind": "fuse",
+       "ratingA": 10,
+       "spec": "내장 퓨즈"
+      }
+     },
+     {
+      "id": "o1",
+      "name": "AC 출력 1",
+      "dir": "out",
+      "signal": "POWER",
+      "elec": {
+       "kind": "AC",
+       "volts": 220,
+       "hz": 60
+      }
+     },
+     {
+      "id": "o2",
+      "name": "AC 출력 2",
+      "dir": "out",
+      "signal": "POWER",
+      "elec": {
+       "kind": "AC",
+       "volts": 220,
+       "hz": 60
+      }
+     },
+     {
+      "id": "aux",
+      "name": "보조 AC",
+      "dir": "out",
+      "signal": "POWER",
+      "elec": {
+       "kind": "AC",
+       "volts": 220,
+       "hz": 60,
+       "amps": 0.3
+      },
+      "format": "보조 장비용 최대 60W"
+     }
+    ],
+    "ground": {
+     "kind": "PE",
+     "point": "전원 코드 접지"
+    }
+   }
+  },
+  {
+   "id": "psu",
+   "type": "device",
+   "position": {
+    "x": 560,
+    "y": 0
+   },
+   "data": {
+    "name": "전원 공급기 300W",
+    "model": "AC/DC 300W",
+    "category": "전기",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "AC IN",
+      "dir": "in",
+      "signal": "POWER",
+      "elec": {
+       "kind": "AC",
+       "volts": 220,
+       "hz": 60,
+       "amps": 1.5
+      }
+     },
+     {
+      "id": "v12",
+      "name": "DC 12V",
+      "dir": "out",
+      "signal": "POWER",
+      "elec": {
+       "kind": "DC",
+       "volts": 12,
+       "amps": 20
+      }
+     },
+     {
+      "id": "v24",
+      "name": "DC 24V",
+      "dir": "out",
+      "signal": "POWER",
+      "elec": {
+       "kind": "DC",
+       "volts": 24,
+       "amps": 8
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mon",
+   "type": "device",
+   "position": {
+    "x": 560,
+    "y": 260
+   },
+   "data": {
+    "name": "터치 모니터",
+    "model": "23인치 터치",
+    "category": "디스플레이",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "AC IN",
+      "dir": "in",
+      "signal": "POWER",
+      "elec": {
+       "kind": "AC",
+       "volts": 220,
+       "hz": 60,
+       "amps": 0.4
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "usb",
+   "type": "device",
+   "position": {
+    "x": 560,
+    "y": 380
+   },
+   "data": {
+    "name": "USB 충전 어댑터",
+    "model": "USB 5V 어댑터",
+    "category": "전기",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "AC IN",
+      "dir": "in",
+      "signal": "POWER",
+      "elec": {
+       "kind": "AC",
+       "volts": 220,
+       "hz": 60,
+       "amps": 0.28
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mb",
+   "type": "device",
+   "position": {
+    "x": 880,
+    "y": -40
+   },
+   "data": {
+    "name": "메인 보드",
+    "model": "게임 보드",
+    "category": "카지노",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "DC IN",
+      "dir": "in",
+      "signal": "POWER",
+      "elec": {
+       "kind": "DC",
+       "volts": 12,
+       "amps": 5
+      }
+     },
+     {
+      "id": "j8",
+      "name": "J8 Hopper/Coin",
+      "dir": "out",
+      "signal": "HARNESS",
+      "side": "right"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bill",
+   "type": "device",
+   "position": {
+    "x": 880,
+    "y": 120
+   },
+   "data": {
+    "name": "지폐 인식기",
+    "model": "지폐 인식기",
+    "category": "카지노",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "DC IN",
+      "dir": "in",
+      "signal": "POWER",
+      "elec": {
+       "kind": "DC",
+       "volts": 12,
+       "amps": 2
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "btn",
+   "type": "device",
+   "position": {
+    "x": 880,
+    "y": 200
+   },
+   "data": {
+    "name": "버튼 패널",
+    "model": "LED 버튼 패널",
+    "category": "카지노",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "DC IN",
+      "dir": "in",
+      "signal": "POWER",
+      "elec": {
+       "kind": "DC",
+       "volts": 12,
+       "amps": 0.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "lgt",
+   "type": "device",
+   "position": {
+    "x": 880,
+    "y": 280
+   },
+   "data": {
+    "name": "조명 컨트롤러",
+    "model": "LED 조명",
+    "category": "카지노",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "DC IN",
+      "dir": "in",
+      "signal": "POWER",
+      "elec": {
+       "kind": "DC",
+       "volts": 12,
+       "amps": 1.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "amp",
+   "type": "device",
+   "position": {
+    "x": 880,
+    "y": 360
+   },
+   "data": {
+    "name": "오디오 앰프",
+    "model": "2채널 앰프",
+    "category": "오디오",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "DC IN",
+      "dir": "in",
+      "signal": "POWER",
+      "elec": {
+       "kind": "DC",
+       "volts": 12,
+       "amps": 3
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "prn",
+   "type": "device",
+   "position": {
+    "x": 880,
+    "y": 440
+   },
+   "data": {
+    "name": "티켓 프린터",
+    "model": "감열 프린터",
+    "category": "카지노",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "DC IN",
+      "dir": "in",
+      "signal": "POWER",
+      "elec": {
+       "kind": "DC",
+       "volts": 24,
+       "amps": 2.5
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "hh",
+   "type": "device",
+   "position": {
+    "x": 1200,
+    "y": -60
+   },
+   "data": {
+    "name": "Hopper/Coin 하네스",
+    "model": "J8 → 코인·호퍼",
+    "category": "전기",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "h-main",
+      "name": "본선 (J8)",
+      "dir": "io",
+      "signal": "HARNESS",
+      "side": "left"
+     },
+     {
+      "id": "h-coin",
+      "name": "코인 분기",
+      "dir": "io",
+      "signal": "HARNESS",
+      "side": "right"
+     },
+     {
+      "id": "h-hop",
+      "name": "호퍼 분기",
+      "dir": "io",
+      "signal": "HARNESS",
+      "side": "right"
+     }
+    ],
+    "harness": true
+   }
+  },
+  {
+   "id": "coin",
+   "type": "device",
+   "position": {
+    "x": 1480,
+    "y": -120
+   },
+   "data": {
+    "name": "코인 셀렉터",
+    "model": "코인 셀렉터",
+    "category": "카지노",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "코인 하네스",
+      "dir": "in",
+      "signal": "HARNESS"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hop",
+   "type": "device",
+   "position": {
+    "x": 1480,
+    "y": 0
+   },
+   "data": {
+    "name": "호퍼",
+    "model": "코인 호퍼",
+    "category": "카지노",
+    "location": "",
+    "pageId": "p1",
+    "ports": [
+     {
+      "id": "in",
+      "name": "호퍼 하네스",
+      "dir": "in",
+      "signal": "HARNESS"
+     }
+    ]
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": "e1",
+   "source": "site",
+   "sourceHandle": "out",
+   "target": "acm",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-001",
+    "signal": "POWER",
+    "cableType": "전원 코드 10A",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 2,
+    "note": "",
+    "ratedA": 10
+   }
+  },
+  {
+   "id": "e2",
+   "source": "acm",
+   "sourceHandle": "o1",
+   "target": "psu",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-002",
+    "signal": "POWER",
+    "cableType": "",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  },
+  {
+   "id": "e3",
+   "source": "acm",
+   "sourceHandle": "o2",
+   "target": "mon",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-003",
+    "signal": "POWER",
+    "cableType": "",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  },
+  {
+   "id": "e4",
+   "source": "acm",
+   "sourceHandle": "aux",
+   "target": "usb",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-004",
+    "signal": "POWER",
+    "cableType": "",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  },
+  {
+   "id": "e5",
+   "source": "psu",
+   "sourceHandle": "v12",
+   "target": "mb",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-005",
+    "signal": "POWER",
+    "cableType": "AWG18",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  },
+  {
+   "id": "e6",
+   "source": "psu",
+   "sourceHandle": "v12",
+   "target": "bill",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-006",
+    "signal": "POWER",
+    "cableType": "AWG18",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  },
+  {
+   "id": "e7",
+   "source": "psu",
+   "sourceHandle": "v12",
+   "target": "btn",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-007",
+    "signal": "POWER",
+    "cableType": "AWG18",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  },
+  {
+   "id": "e8",
+   "source": "psu",
+   "sourceHandle": "v12",
+   "target": "lgt",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-008",
+    "signal": "POWER",
+    "cableType": "AWG18",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  },
+  {
+   "id": "e9",
+   "source": "psu",
+   "sourceHandle": "v12",
+   "target": "amp",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-009",
+    "signal": "POWER",
+    "cableType": "AWG18",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  },
+  {
+   "id": "e10",
+   "source": "psu",
+   "sourceHandle": "v24",
+   "target": "prn",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-010",
+    "signal": "POWER",
+    "cableType": "AWG18",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  },
+  {
+   "id": "e11",
+   "source": "mb",
+   "sourceHandle": "j8",
+   "target": "hh",
+   "targetHandle": "h-main",
+   "data": {
+    "cableNo": "C-011",
+    "signal": "HARNESS",
+    "cableType": "",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  },
+  {
+   "id": "e12",
+   "source": "hh",
+   "sourceHandle": "h-coin",
+   "target": "coin",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-012",
+    "signal": "HARNESS",
+    "cableType": "",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  },
+  {
+   "id": "e13",
+   "source": "hh",
+   "sourceHandle": "h-hop",
+   "target": "hop",
+   "targetHandle": "in",
+   "data": {
+    "cableNo": "C-013",
+    "signal": "HARNESS",
+    "cableType": "",
+    "connectorA": "",
+    "connectorB": "",
+    "lengthM": 1,
+    "note": ""
+   }
+  }
+ ]
+}
