@@ -824,6 +824,13 @@ body.exporting .bgimg__tag { display: none; }
 .settings__general h3 { margin: 0 0 4px; font-size: 13px; }
 .settings__path { display: block; padding: 6px 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; word-break: break-all; }
 .settings__files { margin: 0; padding-left: 18px; }
+.backup__acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.backup__state { margin: 0; font-weight: 600; }
+.backup__warn { color: #b45309; }
+.backup__error { margin: 0; color: #dc2626; }
+.backup__ok { margin: 0; color: #0f766e; }
+.backup__list { margin: 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.backup__list li { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; border-bottom: 1px dashed var(--line); }
 @media (max-width: 860px) { .settings__devices { grid-template-columns: 1fr; } .settings__cats { border-right: 0; border-bottom: 1px solid var(--line); max-height: 40vh; } }
 
 /* 3D 설치도 */

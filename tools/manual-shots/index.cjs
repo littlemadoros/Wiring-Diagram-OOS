@@ -133,6 +133,9 @@ app.on('browser-window-created', (_e, win) => {
       await shot('15-settings-devices', '.modal-backdrop > *', 0);
       await clickText('.settings__tabs button', '일반', 600);
       await shot('16-settings-general', '.modal-backdrop > *', 0);
+      await clickText('.settings__tabs button', '백업', 600);
+      await clickText('.backup button', '지금 백업', 1500);
+      await shot('25-settings-backup', '.modal-backdrop > *', 0);
       await closeModal();
 
       // 11. 배경·주석 메뉴

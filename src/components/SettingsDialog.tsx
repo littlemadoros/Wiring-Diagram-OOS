@@ -11,9 +11,10 @@ import { orderedCategories, type AppSettings } from '../lib/settings';
 import { USER_CATEGORY, type DeviceTemplate } from '../templates';
 import type { DeviceView, Paper } from '../types';
 import { useModalKeys } from './useModalKeys';
+import BackupPanel from './BackupPanel';
 import { LANGS, tr, type Lang } from '../i18n';
 
-export type SettingsTab = 'devices' | 'general' | 'tables' | 'info';
+export type SettingsTab = 'devices' | 'general' | 'tables' | 'backup' | 'info';
 type Tab = SettingsTab;
 
 interface Props {
@@ -24,6 +25,8 @@ interface Props {
   onChange: (s: AppSettings) => void;
   /** 언어 바꾸기 (저장 확인 후 화면을 다시 불러옴) */
   onLanguage?: (lang: Lang) => void;
+  /** 백업에서 되살리기 (v1.31) */
+  onRestoreBackup?: () => void;
   onRegister: () => void;
   onEditUser: (key: string) => void;
   onDeleteUser: (key: string) => void;
@@ -39,7 +42,7 @@ const isLib = (t: DeviceTemplate) => t.key.startsWith('spec:');
 const kindOf = (t: DeviceTemplate) => (isLib(t) ? tr('라이브러리') : t.user ? tr('내 장비') : tr('기본'));
 
 /** 환경설정: 장비 목록(보이기·빼기·순서·추가), 일반(새 도면·새 장비 기본값, 화면), 정보 */
-export default function SettingsDialog({ settings: s, templates, initialTab = 'devices', onChange, onRegister, onEditUser, onDeleteUser, onCopyToUser, onOpenSpecs, onOpenBundle, onClose, onLanguage }: Props) {
+export default function SettingsDialog({ settings: s, templates, initialTab = 'devices', onChange, onRegister, onEditUser, onDeleteUser, onCopyToUser, onOpenSpecs, onOpenBundle, onClose, onLanguage, onRestoreBackup }: Props) {
   const root = useModalKeys(onClose);
   const [tab, setTab] = useState<Tab>(initialTab);
   const [cat, setCat] = useState<string | null>(null);
@@ -83,7 +86,7 @@ export default function SettingsDialog({ settings: s, templates, initialTab = 'd
         <header className="lib__head">
           <h2>{tr('환경설정')}</h2>
           <nav className="settings__tabs" role="tablist">
-            {([['devices', tr('장비 목록')], ['general', tr('일반')], ['info', tr('정보')]] as [Tab, string][]).map(([k, l]) => (
+            {([['devices', tr('장비 목록')], ['general', tr('일반')], ...(desktop?.backup ? [['backup', tr('백업')]] : []), ['info', tr('정보')]] as [Tab, string][]).map(([k, l]) => (
               <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'is-on' : ''} onClick={() => setTab(k)}>{l}</button>
             ))}
           </nav>
@@ -221,6 +224,8 @@ export default function SettingsDialog({ settings: s, templates, initialTab = 'd
             </section>
           </div>
         )}
+
+        {tab === 'backup' && <BackupPanel config={s.autoBackup} onChange={(autoBackup) => set({ autoBackup })} onRestore={() => onRestoreBackup?.()} />}
 
         {tab === 'info' && (
           <div className="settings__general">

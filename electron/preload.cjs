@@ -66,4 +66,13 @@ contextBridge.exposeInMainWorld('wiringApi', {
     assignProject: (ids, ref) => ipcRenderer.invoke('lib-assign-project', ids, ref),
   },
   writeRecovery: (content) => ipcRenderer.invoke('recovery-write', content),
+  // 보관함 자동 백업 (v1.31). override = 아직 저장 안 된 화면의 설정값 {enabled, folder, keep, everyHours}
+  backup: {
+    status: (override) => ipcRenderer.invoke('backup-status', override),
+    now: (override) => ipcRenderer.invoke('backup-now', override),
+    pickFolder: (current) => ipcRenderer.invoke('backup-pick-folder', current),
+    openFolder: (override) => ipcRenderer.invoke('backup-open-folder', override),
+    restore: (override) => ipcRenderer.invoke('backup-restore', override),
+    onFailed: (cb) => subscribe('backup-failed', cb),
+  },
 });

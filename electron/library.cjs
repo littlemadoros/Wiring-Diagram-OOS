@@ -450,6 +450,11 @@ class Library {
     this.db.prepare('VACUUM INTO ?').run(target);
   }
 
+  /** 자동 백업: 지난 백업 뒤로 바뀐 게 있는지 (v1.31) */
+  fingerprint() {
+    return require('./backup.cjs').fingerprint(this.db);
+  }
+
   integrity() {
     return this.db.prepare('PRAGMA integrity_check').get()?.integrity_check ?? 'unknown';
   }
@@ -463,4 +468,4 @@ class Library {
   }
 }
 
-module.exports = { Library };
+module.exports = { Library, SCHEMA_VERSION };

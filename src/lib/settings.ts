@@ -10,7 +10,7 @@
  * - 장비 목록(팔레트): 숨길 장비·묶음, 묶음 순서
  * - 새 도면·새 장비 기본값, 화면(격자 맞춤·미니맵·테마)
  */
-import { desktop } from './fileio';
+import { desktop, type AutoBackupConfig } from './fileio';
 import { CATEGORY_ORDER, USER_CATEGORY, type DeviceTemplate } from '../templates';
 import type { DeviceView, Paper, TableType } from '../types';
 import { cleanTableTypes } from './scenes';
@@ -44,6 +44,23 @@ export interface AppSettings {
   tableTypes: TableType[];
   /** 3D 설치도: 고를 수 없게 뺀 테이블 종류 id (기본·등록 모두) */
   hiddenTables: string[];
+  /** 보관함 자동 백업 (v1.31, 데스크톱). 메인 프로세스가 settings.json 에서 직접 읽음 */
+  autoBackup: AutoBackupConfig;
+}
+
+/** 실행 중 자동 백업 간격(시간). 0 = 시작·끌 때만 */
+export const BACKUP_HOURS = [0, 1, 4, 8, 24] as const;
+export const DEFAULT_AUTO_BACKUP: AutoBackupConfig = { enabled: true, folder: '', keep: 14, everyHours: 4 };
+/** electron/backup.cjs 의 cleanConfig 와 같은 규칙 */
+export function cleanAutoBackup(v: unknown): AutoBackupConfig {
+  const o = (v && typeof v === 'object' ? v : {}) as Record<string, unknown>;
+  const keep = Math.round(Number(o.keep));
+  return {
+    enabled: o.enabled !== false,
+    folder: typeof o.folder === 'string' ? o.folder.trim() : '',
+    keep: Number.isFinite(keep) ? Math.min(100, Math.max(1, keep)) : DEFAULT_AUTO_BACKUP.keep,
+    everyHours: (BACKUP_HOURS as readonly number[]).includes(Number(o.everyHours)) ? Number(o.everyHours) : DEFAULT_AUTO_BACKUP.everyHours,
+  };
 }
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -62,6 +79,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   low3d: false,
   tableTypes: [],
   hiddenTables: [],
+  autoBackup: { ...DEFAULT_AUTO_BACKUP },
 };
 
 const KIND = 'wiring-diagram-settings';
@@ -90,6 +108,7 @@ export function parseSettings(text: string): AppSettings {
     // 일반판에서도 그대로 읽고 저장 (Pro로 바꿔도 이어지게)
     tableTypes: cleanTableTypes(s.tableTypes),
     hiddenTables: strs(s.hiddenTables),
+    autoBackup: cleanAutoBackup(s.autoBackup),
   };
 }
 

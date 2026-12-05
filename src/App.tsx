@@ -92,6 +92,8 @@ import { isTyping, PREF_MISMATCH, readPanels, readPref, writePanels, writePref }
 import { getLang, rememberLang, tr, type Lang } from './i18n';
 /** 언어를 바꿔 다시 불러온 뒤 열던 도면 (보관함 id) */
 const REOPEN_KEY = 'wiring-diagram:reopen';
+/** 백업에서 되살린 뒤 다시 불러왔을 때 알림·보관함 열기 (v1.31) */
+const RESTORED_KEY = 'wiring-diagram:restored';
 /** 화면 다시 불러오기 (데스크톱은 메인 프로세스가) */
 const reloadUi = () => (desktop?.reloadWindow ? desktop.reloadWindow() : window.location.reload());
 
@@ -500,6 +502,44 @@ function Editor() { const initial = useMemo(loadInitial, []);
     }
     reloadUi();
   };
+  // ── 보관함 자동 백업 (v1.31) ──
+  /** 백업에서 되살리기: 저장 안 한 도면 확인 → 되살리기 → 화면 다시 불러오기 */
+  const restoreBackup = async () => {
+    if (!desktop?.backup) return desktopOnly();
+    if (!(await guard())) return;
+    try {
+      const r = await desktop.backup.restore(settings.autoBackup);
+      if (!r) return;
+      try {
+        sessionStorage.setItem(RESTORED_KEY, JSON.stringify(r));
+      } catch {
+        /* 무시 */
+      }
+      reloadUi();
+    } catch (err) {
+      alert((err as Error).message.replace(/^Error invoking remote method '[^']+': (Error: )?/, ''));
+    }
+  };
+  // 되살린 뒤: 빈 도면으로 시작하고 보관함을 열어 고르게 (예전 보관함을 가리키는 도면이 남지 않게)
+  useEffect(() => {
+    let raw: string | null = null;
+    try {
+      raw = sessionStorage.getItem(RESTORED_KEY);
+      sessionStorage.removeItem(RESTORED_KEY);
+    } catch {
+      /* 무시 */
+    }
+    if (!raw || !desktop) return;
+    const r = JSON.parse(raw) as { drawings: number; aux: string[] };
+    setTimeout(() => {
+      newDoc({ skipGuard: true });
+      setDialog({ kind: 'library' });
+      notify(r.aux.length ? tr('백업에서 되살렸습니다: 도면 {0}개, 장비 라이브러리·환경설정 포함', { 0: r.drawings }) : tr('백업에서 되살렸습니다: 도면 {0}개', { 0: r.drawings }));
+    }, 300);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // 자동 백업 실패 알림 (USB·NAS 폴더에 못 쓸 때, 같은 실패는 한 번만)
+  useEffect(() => desktop?.backup?.onFailed((m) => notify(tr('자동 백업 실패: {0}', { 0: m }))), [notify]);
   // 언어를 바꿔 다시 불러왔으면 열던 도면을 다시 엶
   useEffect(() => {
     let id: string | null = null;
@@ -694,6 +734,7 @@ function Editor() { const initial = useMemo(loadInitial, []);
     revisions: revisions.open,
     libraryBundle: () => setDialog({ kind: 'bundle' }),
     saveVersion: () => (desktop ? setDialog({ kind: 'versions', focus: true }) : desktopOnly()),
+    restoreBackup: () => restoreBackup(),
     libraryBackup: async () => { if (!desktop) return desktopOnly();
       try { const p = await desktop.library.backup();
         if (p) notify(tr('보관함을 백업했습니다: {0}', { 0: baseName(p) }));
@@ -957,6 +998,7 @@ function Editor() { const initial = useMemo(loadInitial, []);
               initialTab={dialog.tab}
               onChange={updateSettings}
               onLanguage={changeLanguage}
+              onRestoreBackup={() => { setDialog(null); restoreBackup(); }}
               onRegister={() => setDialog({ kind: 'equipment' })}
               onEditUser={(key) => setDialog({ kind: 'equipment', key })}
               onDeleteUser={deleteUserTemplate}

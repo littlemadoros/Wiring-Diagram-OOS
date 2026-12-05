@@ -29,7 +29,7 @@ export type MenuCommand =
   | 'exportPng' | 'exportCsv' | 'exportPdf' | 'toggleCables' | 'toggleLeft' | 'toggleRight' | 'toggleAllPanels' | 'save-and-close'
   | 'importTemplates' | 'exportTemplates'
   | 'autoLayout' | 'quickAdd' | 'viewDiagram' | 'viewRack'
-  | 'library' | 'saveVersion' | 'versions' | 'revisions' | 'libraryBundle' | 'libraryBackup' | 'connectors' | 'wireNumbers' | 'specs' | 'registerDevice' | 'settings'
+  | 'library' | 'saveVersion' | 'versions' | 'revisions' | 'libraryBundle' | 'libraryBackup' | 'restoreBackup' | 'connectors' | 'wireNumbers' | 'specs' | 'registerDevice' | 'settings'
   | 'importCsv' | 'exportSvg' | 'exportDxf' | 'renumberPatch' | 'nextPage' | 'prevPage' | 'addPage' | 'addZone'
   | EditCommand | 'duplicate' | 'delete';
 
@@ -129,6 +129,36 @@ export interface DesktopApi {
   /** 도면 보관함 (SQLite) */
   library: LibraryApi;
   writeRecovery(content: string): Promise<void>;
+  /** 보관함 자동 백업 (v1.31) */
+  backup?: BackupApi;
+}
+
+export interface AutoBackupConfig {
+  enabled: boolean;
+  /** 비어 있으면 기본 폴더 (사용자 데이터 폴더/backups) */
+  folder: string;
+  /** 남길 자동 백업 수 */
+  keep: number;
+  /** 실행 중 백업 간격(시간). 0 = 시작·끌 때만 */
+  everyHours: number;
+}
+export interface BackupStatus {
+  folder: string;
+  defaultFolder: string;
+  lastAt: string | null;
+  lastFile: string | null;
+  lastError: string | null;
+  lastErrorAt: string | null;
+  files: { name: string; size: number; stamp: string }[];
+}
+export interface RestoreResult { file: string; drawings: number; versions: number; saved: string | null; aux: string[] }
+export interface BackupApi {
+  status(override?: Partial<AutoBackupConfig>): Promise<BackupStatus>;
+  now(override?: Partial<AutoBackupConfig>): Promise<BackupStatus & { file: string }>;
+  pickFolder(current?: string): Promise<string | null>;
+  openFolder(override?: Partial<AutoBackupConfig>): Promise<string>;
+  restore(override?: Partial<AutoBackupConfig>): Promise<RestoreResult | null>;
+  onFailed(cb: (msg: string) => void): () => void;
 }
 
 declare global {

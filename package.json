@@ -1,7 +1,7 @@
 {
   "name": "wiring-diagram",
   "private": true,
-  "version": "1.30.1",
+  "version": "1.31.0",
   "license": "MPL-2.0",
   "type": "module",
   "scripts": {
