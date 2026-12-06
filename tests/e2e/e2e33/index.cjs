@@ -96,9 +96,11 @@ app.on('browser-window-created', (_e, win) => {
       await d.click('.side a[href="10-reference.html"]');
       await sleep(400); await loaded(mw.webContents); await sleep(300);
       const before = mw.webContents.getURL();
-      await d.click('a[href^="https://github.com/littlemadoros/Wiring-Diagram-OOS/issues"]');
+      // 공개판: GitHub Issues, Pro판: 문의 메일
+      const ext = PRO ? 'mailto:littlemadoros@makerjeju.com' : 'https://github.com/littlemadoros/Wiring-Diagram-OOS/issues';
+      await d.click(`main a[href^="${ext}"]`);
       await sleep(800);
-      check('바깥 링크 → PC 기본 브라우저로 (openExternal)', opened.some((u) => u.startsWith('https://github.com/littlemadoros/Wiring-Diagram-OOS/issues')), opened.join());
+      check(`바깥 링크 → PC 기본 프로그램으로 (openExternal, ${PRO ? '메일' : 'GitHub'})`, opened.some((u) => u.startsWith(ext)), opened.join());
       check('바깥 링크를 눌러도 설명서 창은 그 자리', mw.webContents.getURL() === before, mw.webContents.getURL());
       check('저장소 전용 글(그림 다시 찍기)은 프로그램 안 설명서에 없음', !(await d.has('#설명서-그림-다시-찍기')) && !/manual-shots/.test((await d.text('main')) || ''));
 
