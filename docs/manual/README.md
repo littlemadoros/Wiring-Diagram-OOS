@@ -1,16 +1,22 @@
 # 장비 배선도 사용 설명서
 
+<!-- repo-only -->
+**English manual: [en/README.md](en/README.md)**
+<!-- /repo-only -->
+
 <img src="../../build/thefinesoft-logo.png" alt="TheFineSoft" width="240">
 
 장비 배선도는 장비 사이의 신호 연결(HDMI, SDI, LAN, 전원 등)을 그리고, 케이블 목록·장비 목록·랙 구성도·PDF/DXF 도면을 함께 만드는 데스크톱 프로그램입니다. 서버와 인터넷이 필요 없어 폐쇄망 PC에서도 그대로 씁니다.
 
-이 설명서는 **공개판(MPL-2.0) v1.31** 기준입니다. 고친 내용은 [변경 이력](../../CHANGELOG.md)에 있습니다.
+이 설명서는 **v1.32** 기준입니다. 고친 내용은 [변경 이력](../../CHANGELOG.md)에 있습니다.
+
+프로그램 안에서는 **도움말 → 사용 설명서**(F1)로 같은 설명서를 인터넷 없이 볼 수 있습니다. 오른쪽 위에서 한국어/English를 바꿉니다.
 
 ![장비 배선도 첫 화면](images/01-main.png)
 
 ## 목차
 
-1. [설치와 시작](01-install.md) — 받기, 설치, 처음 실행, 소스에서 실행
+1. [설치와 시작](01-install.md) — 받기, 설치, 처음 실행, 데이터 위치
 2. [화면 구성](02-screen.md) — 도구 막대, 장비 목록, 속성, 하단 목록, 바 접기
 3. [배선도 그리기](03-drawing.md) — 장비 놓기, 케이블 잇기, 편집, 여러 페이지
 4. [장비와 커넥터](04-devices.md) — 장비 라이브러리, 장비 등록, 포트 상세, 커넥터·핀맵, 하네스, 단자대, 선 번호, 실물 포트 배치
@@ -32,12 +38,26 @@
 
 ## 공개판과 Pro판
 
+<!-- pro-only
+Pro판은 공개판의 모든 기능에 **3D 설치도**를 더한 판입니다. 3D 설치도는 [11장](11-3d.pro.md)을 보세요. 공개판에서 만든 도면을 그대로 열고, Pro판에서 만든 도면을 공개판으로 열어도 3D 데이터는 지워지지 않습니다.
+-->
+<!-- standard-only -->
 공개판에는 3D 설치도를 뺀 모든 기능이 들어 있습니다. 3D 설치도는 상용 Pro판 기능입니다. Pro판에서 만든 도면을 공개판으로 열면 위쪽에 "3D 설치도 n · Pro"가 표시되고, 공개판에서 고쳐 저장해도 3D 데이터는 그대로 남습니다.
+<!-- /standard-only -->
 
 ## 문의와 기여
 
+<!-- standard-only -->
 - 버그·제안: GitHub [Issues](https://github.com/littlemadoros/Wiring-Diagram-OOS/issues)
+<!-- /standard-only -->
 - 문의: [littlemadoros@makerjeju.com](mailto:littlemadoros@makerjeju.com)
+<!-- repo-only -->
 - 설명서도 고쳐 주실 수 있습니다. [기여 안내](../../CONTRIBUTING.md)를 보세요. 그림은 `tools/manual-shots`로 다시 찍습니다 ([참고](10-reference.md#설명서-그림-다시-찍기)).
+<!-- /repo-only -->
 
+<!-- standard-only -->
 제작 TheFineSoft · 기획 Littlemadoros · Copyright © 2026 TheFineSoft · 소스 코드 [MPL-2.0](../../LICENSE)
+<!-- /standard-only -->
+<!-- pro-only
+제작 TheFineSoft · 기획 Littlemadoros · Copyright © 2026 TheFineSoft
+-->

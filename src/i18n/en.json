@@ -900,6 +900,8 @@
  "뺀 것만 ({0})": "Removed only ({0})",
  "사각형": "Rectangle",
  "사용 {0}/{1}U · 장비 {2}대{3}": "Used {0}/{1}U · {2} devices{3}",
+ "사용 설명서": "User manual",
+ "사용 설명서 열기": "Open user manual",
  "사용 중": "In use",
  "사용 중으로": "Mark in use",
  "사용률": "Utilization",

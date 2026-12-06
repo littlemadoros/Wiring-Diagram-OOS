@@ -32,7 +32,7 @@ run $E/e2e5 $E/fixtures/game-cabinet.wdg; run $E/e2e6 $E/fixtures/game-cabinet.w
 run $E/e2e7 $E/e2e7/term.wdg; run $E/e2e8 $E/e2e8/term.wdg; run $E/e2e9 $E/e2e9/term.wdg
 run $E/e2e10; run $E/e2e11; run $E/e2e12 $E/e2e12/term.wdg
 run $E/e2e13 $E/e2e13/casino-kvm.wdg; run $E/e2e14 $E/e2e14/casino-kvm.wdg; run $E/e2e15
-run $E/e2e19 $E/e2e19/pro-made.wdg; run $E/e2e24; run $E/e2e25; run $E/e2e26; run $E/e2e27; run $E/e2e28; run $E/e2e29; run $E/e2e30; run $E/e2e31; run $E/e2e32
+run $E/e2e19 $E/e2e19/pro-made.wdg; run $E/e2e24; run $E/e2e25; run $E/e2e26; run $E/e2e27; run $E/e2e28; run $E/e2e29; run $E/e2e30; run $E/e2e31; run $E/e2e32; run $E/e2e33
 for d in e2e e2e3 e2e4 e2e5 e2e6 e2e7 e2e8 e2e9 e2e10 e2e11 e2e12 e2e13 e2e14 e2e15; do report $d $d; done
 report e2e19 "e2e19(Pro판 3D 데이터 보존)"
 report e2e24 "e2e24(리비전 기록)"
@@ -44,6 +44,7 @@ report e2e29 "e2e29(영어판·언어 바꾸기)"
 report e2e30 "e2e30(DXF 내보내기)"
 report e2e31 "e2e31(PDF 배경·축척·길이 추정)"
 report e2e32 "e2e32(보관함 자동 백업)"
+report e2e33 "e2e33(프로그램 안 사용 설명서)"
 
 echo "== 실패 $FAILS"
 [ "$FAILS" -eq 0 ]

@@ -8,6 +8,7 @@
 import { disciplinesOf, statusLabel, type Project } from '../lib/project';
 import { useState, type ReactNode } from 'react';
 import { APP } from '../about';
+import { desktop } from '../lib/fileio';
 import logoLight from '../assets/logo.png';
 import logoDark from '../assets/logo-dark.png';
 import { cableMismatch, formatLength } from '../lib/graph';
@@ -220,6 +221,11 @@ function MetaForm({ meta, onChange, dark, onRevisions, projectSlot }: { meta: Di
         <li><kbd>Ctrl+Z</kbd>{' '}{tr('실행 취소 ·')}{' '}<kbd>Ctrl+Y</kbd>{' '}{tr('다시 실행')}</li>
         <li><kbd>Ctrl+C</kbd>/<kbd>V</kbd>{' '}{tr('복사·붙여넣기 ·')}{' '}<kbd>Ctrl+D</kbd>{' '}{tr('복제 ·')}{' '}<kbd>Delete</kbd>{' '}{tr('삭제')}</li>
       </ul>
+      {desktop?.openManual && (
+        <button className="btn btn--sm btn--ghost manual-link" onClick={() => desktop?.openManual?.()}>
+          {tr('사용 설명서 열기')} <kbd>F1</kbd>
+        </button>
+      )}
 
       <footer className="credit">
         <picture className="credit__logo" title={tr('제작 {0}', { 0: APP.company })}>

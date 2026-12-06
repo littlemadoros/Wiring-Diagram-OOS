@@ -16,6 +16,7 @@ app.commandLine.appendSwitch('enable-unsafe-swiftshader');
 const CONTACT = 'littlemadoros@makerjeju.com';
 const path = require('node:path');
 const fs0 = require('node:fs');
+const { pathToFileURL } = require('node:url');
 
 // 공개판 (3D 설치도는 Pro판)
 
@@ -227,6 +228,8 @@ function buildMenu() {
     {
       label: T('도움말(&H)'),
       submenu: [
+        { label: T('사용 설명서'), accelerator: 'F1', click: () => openManual() },
+        { type: 'separator' },
         {
           label: T('정보'),
           click: async () => {
@@ -321,11 +324,61 @@ function createWindow() {
       win.close();
     }
   });
-  win.on('closed', () => (win = null));
+  win.on('closed', () => {
+    win = null;
+    // 설명서 창만 남아 프로그램이 끝나지 않는 일이 없게
+    if (manualWin && !manualWin.isDestroyed()) manualWin.close();
+  });
 
   if (DEV_URL) win.loadURL(DEV_URL);
   else win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
 }
+
+// ── 사용 설명서 창 (v1.32) ──
+// dist/manual/{ko,en}/*.html (빌드할 때 docs/manual 에서 만듦). 스크립트 없는 정적 페이지
+// 설명서 안 링크는 이 창에서, 바깥 링크(GitHub·메일)는 PC의 기본 프로그램으로
+let manualWin = null;
+const manualBase = () => (DEV_URL ? new URL('manual/', DEV_URL).href : pathToFileURL(path.join(__dirname, '..', 'dist', 'manual') + path.sep).href);
+function manualUrl(page) {
+  const p = typeof page === 'string' && /^[\w.-]+\.html(#[^\s"'<>]*)?$/.test(page) ? page : 'index.html';
+  return `${manualBase()}${lang() === 'en' ? 'en' : 'ko'}/${p}`;
+}
+function openManual(page) {
+  const url = manualUrl(page);
+  if (manualWin && !manualWin.isDestroyed()) {
+    manualWin.loadURL(url);
+    if (manualWin.isMinimized()) manualWin.restore();
+    manualWin.show();
+    manualWin.focus();
+    return;
+  }
+  manualWin = new BrowserWindow({
+    width: 1180,
+    height: 860,
+    minWidth: 520,
+    minHeight: 400,
+    title: T('사용 설명서'),
+    icon: path.join(__dirname, 'logo.png'),
+    autoHideMenuBar: true,
+    webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true, javascript: false, spellcheck: false },
+  });
+  manualWin.setMenu(null);
+  const external = (u) => {
+    if (/^(https?|mailto):/i.test(u)) shell.openExternal(u).catch(() => {});
+  };
+  manualWin.webContents.on('will-navigate', (e, u) => {
+    if (u.startsWith(manualBase())) return;
+    e.preventDefault();
+    external(u);
+  });
+  manualWin.webContents.setWindowOpenHandler(({ url: u }) => {
+    external(u);
+    return { action: 'deny' };
+  });
+  manualWin.on('closed', () => (manualWin = null));
+  manualWin.loadURL(url);
+}
+ipcMain.handle('open-manual', (_e, page) => openManual(page));
 
 // ── IPC ──────────────────────────────────────
 ipcMain.handle('get-initial-file', async () => {

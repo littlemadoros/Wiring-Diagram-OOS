@@ -1,6 +1,8 @@
 # 2. 화면 구성
 
+<!-- repo-only -->
 [← 설치와 시작](01-install.md) · [목차](README.md) · [다음: 배선도 그리기 →](03-drawing.md)
+<!-- /repo-only -->
 
 ![화면 전체](images/01-main.png)
 

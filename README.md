@@ -26,7 +26,9 @@
 
 ## 사용 설명서
 
-화면 그림과 함께 모든 기능을 설명합니다: **[docs/manual](docs/manual/README.md)**
+화면 그림과 함께 모든 기능을 설명합니다: **[docs/manual](docs/manual/README.md)** · English: [docs/manual/en](docs/manual/en/README.md)
+
+프로그램 안에서도 **도움말 → 사용 설명서**(F1)로 같은 설명서를 인터넷 없이 봅니다.
 
 ## 설치·실행
 
@@ -92,7 +94,7 @@ Made by **TheFineSoft** · Planning: **Littlemadoros** · Contact: [littlemadoro
 
 **Features**: diagram editor with signal-type checks and automatic cable numbers; multi-page drawings; rack elevations; device library with versioned specs, CSV and bundle files; connector pinouts, terminal blocks and wire numbers; checks (power totals, open ports, duplicate numbers, signal tracing); a SQLite drawing vault with versions, revisions and projects (cable numbers unique across a project); image/PDF backgrounds with scale calibration and cable-length estimates; export to PDF, PNG, SVG, DXF and CSV; Korean and English UI; Windows and Linux.
 
-**User manual** (Korean): [docs/manual](docs/manual/README.md)
+**User manual**: [English](docs/manual/en/README.md) · [한국어](docs/manual/README.md). The same manual opens inside the program with **Help → User manual** (F1), no internet needed.
 
 The 3D installation view is part of the commercial **Pro** edition. This open edition keeps 3D data from Pro files intact when it opens and saves them.
 

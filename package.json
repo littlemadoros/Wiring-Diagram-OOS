@@ -1,7 +1,7 @@
 {
   "name": "wiring-diagram",
   "private": true,
-  "version": "1.31.0",
+  "version": "1.32.0",
   "license": "MPL-2.0",
   "type": "module",
   "scripts": {
@@ -29,6 +29,7 @@
     "electron-builder": "^26.18.0",
     "elkjs": "^0.12.1",
     "html-to-image": "^1.11.13",
+    "marked": "18.2.1",
     "oxlint": "^1.89.0",
     "pdfjs-dist": "^4.10.38",
     "react": "^19.3.1",

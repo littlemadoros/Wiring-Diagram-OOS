@@ -66,6 +66,8 @@ contextBridge.exposeInMainWorld('wiringApi', {
     assignProject: (ids, ref) => ipcRenderer.invoke('lib-assign-project', ids, ref),
   },
   writeRecovery: (content) => ipcRenderer.invoke('recovery-write', content),
+  // 사용 설명서 창 (v1.32). page = '07-vault.html#백업' 처럼
+  openManual: (page) => ipcRenderer.invoke('open-manual', page),
   // 보관함 자동 백업 (v1.31). override = 아직 저장 안 된 화면의 설정값 {enabled, folder, keep, everyHours}
   backup: {
     status: (override) => ipcRenderer.invoke('backup-status', override),

@@ -1,6 +1,8 @@
 # 5. 점검과 신호 추적
 
+<!-- repo-only -->
 [← 장비와 커넥터](04-devices.md) · [목차](README.md) · [다음: 배치와 꾸미기 →](06-layout.md)
+<!-- /repo-only -->
 
 ## 전원·점검 탭
 

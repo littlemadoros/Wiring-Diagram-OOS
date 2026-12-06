@@ -824,6 +824,8 @@ body.exporting .bgimg__tag { display: none; }
 .settings__general h3 { margin: 0 0 4px; font-size: 13px; }
 .settings__path { display: block; padding: 6px 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; word-break: break-all; }
 .settings__files { margin: 0; padding-left: 18px; }
+.manual-link { margin: 6px 0 2px; }
+.manual-link kbd { margin-left: 4px; }
 .backup__acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
 .backup__state { margin: 0; font-weight: 600; }
 .backup__warn { color: #b45309; }

@@ -1,0 +1,7 @@
+Cable No.,From device,From port,To device,To port,Signal,Length (m),Remarks
+K-1,Slot server,HDMI OUT 1,DID controller,HDMI IN 1,HDMI,3,Behind rack
+K-2,DID controller,HDMI OUT 1,DID #1,HDMI IN,HDMI,12,
+K-3,DID controller,HDMI OUT 2,DID #2,HDMI IN,HDMI,12,
+K-4,DID controller,HDMI OUT 3,DID #3,HDMI IN,HDMI,14,
+K-5,DID controller,LAN,Network switch,LAN IN 7,LAN,2,
+K-6,Slot server,HDMI OUT 1,DID #3,HDMI IN,HDMI,1,Duplicate input

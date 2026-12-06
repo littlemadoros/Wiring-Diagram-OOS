@@ -131,6 +131,8 @@ export interface DesktopApi {
   writeRecovery(content: string): Promise<void>;
   /** 보관함 자동 백업 (v1.31) */
   backup?: BackupApi;
+  /** 사용 설명서 창 열기 (v1.32). page 예: '07-vault.html#백업' */
+  openManual?(page?: string): Promise<void>;
 }
 
 export interface AutoBackupConfig {

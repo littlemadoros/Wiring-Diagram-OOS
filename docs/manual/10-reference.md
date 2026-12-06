@@ -1,6 +1,8 @@
 # 10. 참고
 
+<!-- repo-only -->
 [← 환경설정과 언어](09-settings.md) · [목차](README.md)
+<!-- /repo-only -->
 
 ## 단축키
 
@@ -16,6 +18,7 @@
 | Ctrl+Shift+R | 리비전 발행·기록 |
 | Ctrl+P | PDF로 내보내기 |
 | Ctrl+E | PNG로 내보내기 |
+| F1 | 사용 설명서 (프로그램 안, 인터넷 없이) |
 | Ctrl+, | 환경설정 |
 | Ctrl+Z / Ctrl+Y | 실행 취소 / 다시 실행 |
 | Ctrl+C / Ctrl+X / Ctrl+V | 복사 / 잘라내기 / 붙여넣기 |
@@ -72,18 +75,28 @@ LAN·RS-232·IR·전원처럼 영상과 구분할 신호는 점선으로 그려�
 | 배경 위에서 장비가 안 놓임 | 배경이 잠기지 않았습니다. **배경 ▾ → 잠금** |
 | 브라우저판에서 보관함·PDF가 안 됨 | 파일 기능은 데스크톱 프로그램에서만 됩니다 |
 | 프로그램이 갑자기 꺼졌음 | 다시 켜면 마지막 작업 상태가 복구됩니다. 보관함의 버전 기록도 확인하세요 |
-| 보관함이 깨졌거나 도면을 잘못 지웠음 | 파일 → **백업에서 되살리기...**로 자동 백업을 고릅니다. 지금 보관함은 바꾸기 전에 따로 남습니다 |
+| 보관함이 깨졌거나 도면을 잘못 지웠음 | 파일 → <strong>백업에서 되살리기...</strong>로 자동 백업을 고릅니다. 지금 보관함은 바꾸기 전에 따로 남습니다 |
 | "자동 백업 실패" 알림 | 백업 폴더(USB·NAS)가 연결되어 있는지 확인합니다. 환경설정 → 백업 탭에 이유가 나옵니다 |
 
+<!-- standard-only -->
 해결되지 않으면 [Issues](https://github.com/littlemadoros/Wiring-Diagram-OOS/issues)에 증상과 버전(도움말 → 정보)을 적어 주세요. 현장 정보는 지우고 올려 주세요.
+<!-- /standard-only -->
+<!-- pro-only
+해결되지 않으면 [littlemadoros@makerjeju.com](mailto:littlemadoros@makerjeju.com)으로 증상과 버전(도움말 → 정보)을 보내 주세요.
+-->
 
+<!-- repo-only -->
 ## 설명서 그림 다시 찍기
 
 설명서 그림(`docs/manual/images`)은 스크립트로 찍습니다. 화면이 바뀌면 다시 찍어 주세요.
 
 ```bash
 npx vite build
-xvfb-run -a -s "-screen 0 1920x1200x24" npx electron --no-sandbox tools/manual-shots
+xvfb-run -a -s "-screen 0 1920x1200x24" npx electron --no-sandbox tools/manual-shots                  # 한국어 → docs/manual/images
+SHOTS_LANG=en xvfb-run -a -s "-screen 0 1920x1200x24" npx electron --no-sandbox tools/manual-shots    # 영어 → docs/manual/en/images
 ```
 
-Windows에서는 `xvfb-run …` 없이 `npx electron tools/manual-shots`입니다. `pdfpage-*.png`는 스크립트가 PDF를 내보내 `pdftoppm`(poppler-utils)으로 바꾼 그림이고, `24-english.png`는 화면 테스트 `tests/e2e/e2e29`가 찍은 그림입니다.
+Windows에서는 `xvfb-run …` 없이 `npx electron tools/manual-shots`입니다 (영어는 `SHOTS_LANG=en`). `pdfpage-*.png`는 스크립트가 PDF를 내보내 `pdftoppm`(poppler-utils)으로 바꾼 그림이고, `24-english.png`는 화면 테스트 `tests/e2e/e2e29`가 찍은 그림입니다.
+
+프로그램 안 설명서(도움말 → 사용 설명서)는 빌드할 때 `tools/manual.mjs`가 이 마크다운으로 만듭니다. `repo-only` 주석으로 감싼 글은 GitHub에서만 보입니다. 두 언어의 장 구성이 같아야 하고, 깨진 링크·앵커·그림이 있으면 빌드가 멈춥니다. 영어 설명서는 [`en/`](en/README.md)에 있습니다.
+<!-- /repo-only -->
